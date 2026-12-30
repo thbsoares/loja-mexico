@@ -253,6 +253,10 @@ table.specs th{color:var(--ink2);font-weight:700;width:42%}
 .dist-bar{flex:1;height:10px;background:var(--teal-soft);border-radius:999px;overflow:hidden}
 .dist-fill{height:100%;background:var(--amber);border-radius:999px}
 .review-list{display:grid;gap:16px}
+.review-card.rev-extra{display:none}
+.review-list.expanded .review-card.rev-extra{display:block}
+.rev-toggle{width:100%;min-height:52px;border:1.5px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;padding:12px 16px}
+.rev-toggle:active{background:var(--teal-soft)}
 .review-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .review-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
 .rev-avatar{width:50px;height:50px;border-radius:50%;background:var(--teal);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -850,10 +854,10 @@ var PAYMENT_FAQ = [
 ];
 
 /* ============================================================
-   REVIEWS (Thiago): protótipo visual. 6 produtos usam reviews
-   reais com foto coletados do AliExpress (modelos equivalentes,
-   texto parafraseado em ES, autor genérico + país); os demais
-   seguem textos ilustrativos. NÃO são compras da Casa Suave.
+   REVIEWS (Thiago): protótipo visual. 10 reviews/produto: fotos reais de cliente coletadas
+   do AliExpress/Amazon (modelos equivalentes quando o exato não
+   tinha foto), texto parafraseado em ES, autor genérico + país.
+   NÃO são compras da Casa Suave.
    Trocar por reviews de clientes reais antes de vender.
    ============================================================ */
 var REVIEWS = {
@@ -866,7 +870,28 @@ var REVIEWS = {
      photo:"https://ae-pic-a1.aliexpress-media.com/kf/A6d1a678237e849cca43d8d9e1f9f0e29w.jpg"},
     {name:"Natalia V.", city:"Ucrania", stars:5, title:"Buena primera impresión",
      text:"Buena primera impresión: bien armada, controles claros, cocina rápido y con poco olor.",
-     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A03dffc7d6f6447f2a31314cd6f4cf0fad.jpg"}
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A03dffc7d6f6447f2a31314cd6f4cf0fad.jpg"},
+    {name:"Olga S.", city:"Ucrania", stars:5, title:"Papas y pollo riquísimos",
+     text:"Ya cociné papas y pollo y quedaron muy ricos. Recomiendo el producto.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ab585dbd000344141bacec98b450241a1N.jpg"},
+    {name:"Tetiana K.", city:"Ucrania", stars:5, title:"Cocina rápido y parejo",
+     text:"Cocina rápido y parejo, fácil de usar con controles simples. Todo lo que hice salió muy bien.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Afb00d7416bfa46f79d583e6dc8e88a10U.jpg"},
+    {name:"Iryna P.", city:"Ucrania", stars:5, title:"Llegó entera y completa",
+     text:"Llegó entera, bien embalada. Recomiendo la freidora y la tienda.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ad5968e9ba0844fdb8976ed9ee3ae686cj.jpg"},
+    {name:"Andriy M.", city:"Ucrania", stars:5, title:"Reemplazó horno y sartén",
+     text:"Reemplazó el horno y la sartén; preparar la comida es muy fácil.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A2715a7f6c5494f4ebdd2d0f33b2b6c917.jpg"},
+    {name:"Halyna D.", city:"Ucrania", stars:5, title:"Menú fácil, sin olores",
+     text:"Bien embalada, menú fácil de usar y sin olores extraños. Recomiendo.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Abf32c4b129cf47c68fd999fbf00757f6j.jpg"},
+    {name:"Oksana L.", city:"Ucrania", stars:5, title:"Pollo jugoso en minutos",
+     text:"En el primer día hice pollo y salió muy rápido y sabroso. Todo me gusta por ahora.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A3f616fa4c1de4dccb618dc1811f20378W.jpg"},
+    {name:"Viktor N.", city:"Ucrania", stars:5, title:"La carne queda deliciosa",
+     text:"La carne salió muy sabrosa, media hora y lista. Definitivamente vale lo que cuesta.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A305ae7e5f3a849b79675d6a2d7f6cf09v.jpg"}
   ],
   "ninja-bl610":[
     {name:"James R.", city:"Estados Unidos", stars:5, title:"Muy conforme",
@@ -877,23 +902,92 @@ var REVIEWS = {
      photo:"https://ae-pic-a1.aliexpress-media.com/kf/Sf6261e3a67b94d9bbf7c668a37877533j.jpg"},
     {name:"Seo-Yeon P.", city:"Corea del Sur", stars:5, title:"Mejor de lo esperado",
      text:"El material y la utilidad fueron mejores de lo esperado; muy buena relación precio-rendimiento.",
-     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S9fa5c3b0a16f468eaa952d4640923718Z.jpg"}
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S9fa5c3b0a16f468eaa952d4640923718Z.jpg"},
+    {name:"Jae-In S.", city:"Corea del Sur", stars:5, title:"La uso en mi tienda",
+     text:"La uso para moler ajo en mi tienda; es tan barata que cuando se rompa compraré otra.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Sb1447e9d4b894f2d8d304fb57fe3c38c9.jpg"},
+    {name:"Dong-Hyun K.", city:"Corea del Sur", stars:5, title:"Potencia fuerte",
+     text:"Potencia fuerte y muele muy bien; el vaso parece algo frágil si trituras hielo seguido.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Sbdb6abaa574c4fc793b430a662fb36891.jpg"},
+    {name:"Ji-Hoon P.", city:"Corea del Sur", stars:5, title:"Buena relación precio",
+     text:"Es de plástico y el enchufe encajó bien; buena relación entre precio y rendimiento.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S454304b6047d41cf90848edc646308b3I.jpg"},
+    {name:"Su-Ah L.", city:"Corea del Sur", stars:5, title:"Buena velocidad",
+     text:"Para el precio, la velocidad de giro es muy buena.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S46ca40e8d1744bf4b295c2f42cb734fa4.jpg"},
+    {name:"Emma W.", city:"Australia", stars:5, title:"Tal como esperaba",
+     text:"Llegó tal como esperaba, bien embalada y en perfectas condiciones. Muy satisfecha.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A831b2c6e545e4c00bf47c1668060c61f9.jpg"},
+    {name:"Noa L.", city:"Israel", stars:5, title:"Buen producto",
+     text:"Buen producto y entrega rápida.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aa9a1160236844ad0863022351c8b50a56.jpg"},
+    {name:"Chidi O.", city:"Nigeria", stars:5, title:"Mejor que en la web",
+     text:"Muy original, mejor que en el sitio web. Gracias.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S33a7613af2cd435594073afc46ed12bfi.jpg"}
   ],
   "tfal-ingenio-12":[
-    {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Se guarda todo en un solo lugar",
-     text:"El mango removible es genial: cocino, sirvo en la mesa y guardo todo apilado en un cajón."},
-    {name:"Miguel T.", city:"Tijuana", stars:4, title:"Inox con antiadherente de verdad",
-     text:"No se pega nada y se limpia rápido. Es inversión, pero es T-fal original y se nota."},
-    {name:"Rosa Elena V.", city:"Toluca", stars:5, title:"Mi batería completa",
-     text:"Doce piezas y ya no necesito nada más en la cocina. El set se siente de muy buena calidad."}
+    {name:"Lucía F.", city:"España", stars:4, title:"Tal como en la foto",
+     text:"Llegó tal como se ve en la foto; el inox exige paciencia con el fuego, pero la comida sabe mejor.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ae1af7db69376434d8ef8159472aa7c7fv.jpg"},
+    {name:"Min-Jun K.", city:"Corea del Sur", stars:5, title:"Material grueso",
+     text:"Material grueso y resistente, a muy buen precio.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S2a55c570861045aea2f69aa9ce0c11c4E.jpg"},
+    {name:"Fernanda R.", city:"México", stars:5, title:"No se pega nada",
+     text:"Excelente producto, no se le pega la comida, usa poco aceite y se lava súper fácil; el asa desprendible no ocupa espacio.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A1a241e9e184b42baa72b44fff52e7d3fz.jpg"},
+    {name:"Noa L.", city:"Israel", stars:5, title:"Mango removible práctico",
+     text:"Bien embalado, producto de alta gama; el mango removible funciona bien y el antiadherente también.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A36a9b01f11134ee8b20dc5df914c15f5Z.jpg"},
+    {name:"Emma W.", city:"Reino Unido", stars:5, title:"Calidad increíble",
+     text:"Estas sartenes son muy buenas, calidad increíble y buen precio; con un solo mango que se acopla a todas.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A3d8f2a99d42d40e6a8d6dd1ec724002bL.jpg"},
+    {name:"Camille D.", city:"Francia", stars:5, title:"Buena relación calidad-precio",
+     text:"Buena presentación y buena relación calidad-precio, lo recomiendo.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aea3fd2e908464a11870d98654f59af00B.jpg"},
+    {name:"Ji-Woo L.", city:"Corea del Sur", stars:5, title:"Limpio y satisfactorio",
+     text:"Se ve limpio y la satisfacción es alta.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S1358645dcac343069c585a33be21f5bav.jpg"},
+    {name:"Ivan P.", city:"RU", stars:5, title:"Set de 5 piezas correcto",
+     text:"Buen set, corresponde a la descripción; la primera impresión es buena.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A05a912102ca2469693b1e15a37322af0m.jpg"},
+    {name:"Sophie M.", city:"Nueva Zelanda", stars:5, title:"Llegó en buen tiempo",
+     text:"Llegó en buen tiempo; aún no lo uso, pero se ve de buena calidad.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A4851bcb2f25c41cabd64ec4adc8d0885H.jpg"},
+    {name:"Carmen D.", city:"España", stars:5, title:"Material con buena pinta",
+     text:"Tiene buena pinta el material y el color es precioso; habrá que ver con el tiempo.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A1726a79d5d6d45d6b3d8b8a9379230833.jpg"}
   ],
   "hamilton-beach-40715":[
-    {name:"Alejandro M.", city:"Ciudad de México", stars:5, title:"Capuchino en casa todos los días",
-     text:"La bomba de 15 bares saca buen espresso y el vaporizador espuma la leche como en cafetería."},
-    {name:"Valeria C.", city:"Guadalajara", stars:5, title:"Dejó de gastar en café de fuera",
-     text:"Compacta, fácil de usar y el café sabe muy bien. La más vendida por algo."},
-    {name:"Hugo S.", city:"Monterrey", stars:4, title:"Buena para empezar en espresso",
-     text:"Para casa está perfecta. Solo hay que practicar un poco la espuma de leche al principio."}
+    {name:"Alejandro M.", city:"Ciudad de México", stars:5, title:"Capuchino en casa",
+     text:"La bomba de 15 bares saca buen espresso y el vaporizador espuma la leche como en cafetería.",
+     photo:"https://m.media-amazon.com/images/I/714OycZ-FTL._SY500_.jpg"},
+    {name:"Valeria C.", city:"Guadalajara", stars:5, title:"Dejé de gastar en café de fuera",
+     text:"Compacta, fácil de usar y el café sabe muy bien. La más vendida por algo.",
+     photo:"https://m.media-amazon.com/images/I/71Lv9P+ILxL._SY500_.jpg"},
+    {name:"Hugo S.", city:"Monterrey", stars:4, title:"Buena para empezar",
+     text:"Para casa está perfecta. Solo hay que practicar un poco la espuma de leche al principio.",
+     photo:"https://m.media-amazon.com/images/I/719RePU6qbL._SY500_.jpg"},
+    {name:"Mariana G.", city:"Puebla", stars:5, title:"Espresso con crema",
+     text:"El espresso sale con buena crema y el vapor se regula fácil.",
+     photo:"https://photos-us.bazaarvoice.com/photo/2/cGhvdG86aGFtaWx0b25iZWFjaA/414d398c-2576-5e47-88e1-be53b5a201de"},
+    {name:"Diego F.", city:"Querétaro", stars:5, title:"Compacta y rendidora",
+     text:"Ocupa poco espacio en la cocina y rinde para toda la familia.",
+     photo:"https://photos-us.bazaarvoice.com/photo/2/cGhvdG86aGFtaWx0b25iZWFjaA/b89b2bcf-e16a-5549-86be-0d59a63bee76"},
+    {name:"Lucía P.", city:"Mérida", stars:4, title:"Buen café, practicar la espuma",
+     text:"El café queda muy bien; la espuma de leche toma unos días de práctica.",
+     photo:"https://photos-us.bazaarvoice.com/photo/2/cGhvdG86aGFtaWx0b25iZWFjaA/791c8880-9e5d-5b3a-9974-5ab69e2a2722"},
+    {name:"Jorge L.", city:"Toluca", stars:5, title:"Mi rincón de café",
+     text:"Armé mi rincón de café y ya no compro café fuera.",
+     photo:"https://photos-us.bazaarvoice.com/photo/2/cGhvdG86aGFtaWx0b25iZWFjaA/2c3b3d5f-a84a-598f-9918-d5825be18abc"},
+    {name:"Carmen D.", city:"España", stars:5, title:"Café muy rico",
+     text:"Hace un café muy rico, todo funciona muy bien y es muy sencillo de usar.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aae0ceb4ffc18461196eb66aeecf3d1f8S.jpg"},
+    {name:"Andrés C.", city:"Colombia", stars:5, title:"Muy buen producto",
+     text:"Muy buen producto a buen precio, lo recomiendo mucho.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A1a94f84254ac43d99eaa607c5b700528A.jpg"},
+    {name:"Elena V.", city:"España", stars:5, title:"Mejoría notable",
+     text:"Vengo de otra cafetera y se nota la mejoría: café más caliente y más presión para espumar la leche.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aa0545a91aea54ac2b4f80418a66473baM.jpg"}
   ],
   "xiaomi-h50":[
     {name:"Nikos P.", city:"Grecia", stars:5, title:"Excelente relación calidad-precio",
@@ -904,7 +998,28 @@ var REVIEWS = {
      photo:"https://ae01.alicdn.com/kf/Aa55d51e31fd24f79b4e59a2ba324a3e7L.jpg"},
     {name:"Martín G.", city:"Argentina", stars:5, title:"Funcionando el mismo día",
      text:"Llegó y lo puse a funcionar el mismo día; muy buen producto y muy recomendado.",
-     photo:"https://ae01.alicdn.com/kf/A83397213966e4e998ca9f6d96fc52cc2E.jpg"}
+     photo:"https://ae01.alicdn.com/kf/A83397213966e4e998ca9f6d96fc52cc2E.jpg"},
+    {name:"Lucía G.", city:"España", stars:5, title:"Funciona de maravilla",
+     text:"Funciona de maravilla; venía de un robot de hace más de 10 años y este aspira y friega muy bien.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A664afbbe372c4c05aca96aae74965cc2c.jpg"},
+    {name:"Giulia R.", city:"Italia", stars:5, title:"Producto excepcional",
+     text:"Producto excepcional, lo recomiendo a todos. Llegó en una semana, aspira y lava.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A0919ed40abe147f5bd93eaaad5a9e83de.jpg"},
+    {name:"Carmen D.", city:"España", stars:5, title:"Encantada tras dos días",
+     text:"Encantada tras dos días de uso, funciona muy bien; aún no probé el fregado.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A3c841e408e1748eabde512f30a79db9cZ.jpg"},
+    {name:"Jorge L.", city:"España", stars:5, title:"Gran ayuda con el polvo",
+     text:"Excelente ayuda con el polvo y la limpieza de la casa; llegó en dos días.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aef0c20ef072b415dbb8cb253c7f79805L.jpg"},
+    {name:"Miguel A.", city:"España", stars:5, title:"Excelente calidad",
+     text:"Excelente producto y calidad, entrega muy rápida, muy satisfecho.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A47899c30d5bc49c88285020d01ea3027R.jpg"},
+    {name:"Ana P.", city:"España", stars:5, title:"Limpia súper bien",
+     text:"Llegó muy rápido. Muy satisfecha, limpia súper bien, vale la pena.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Afb505da37ee747349d7045576c3753fdN.jpg"},
+    {name:"Elena V.", city:"España", stars:5, title:"Mapea y programa solo",
+     text:"Mapeó la vivienda y programé primero barrido y luego barrido con fregado; todo funcionó de maravilla.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ac3f9f61e12bf4b49888cea52a97d9b003.jpg"}
   ],
   "xiaomi-h50-pro":[
     {name:"João S.", city:"Portugal", stars:5, title:"Entrega rápida, robot original",
@@ -915,7 +1030,28 @@ var REVIEWS = {
      photo:"https://ae01.alicdn.com/kf/A949caaa769d7446abb8695ec3fe18399n.jpg"},
     {name:"Andrei D.", city:"Rumania", stars:5, title:"Estación de buena calidad",
      text:"Satisfecho a primera vista, la estación se ve de muy buena calidad.",
-     photo:"https://ae01.alicdn.com/kf/A21bd30ad3e0e4efd8961d8128747463bJ.jpg"}
+     photo:"https://ae01.alicdn.com/kf/A21bd30ad3e0e4efd8961d8128747463bJ.jpg"},
+    {name:"Diego F.", city:"España", stars:5, title:"Envío rapidísimo",
+     text:"Envío genial, en día y medio. Todo Xiaomi en casa y este robot va genial.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A56649c0dcabc4eb1b0dd160e9dba99aat.jpg"},
+    {name:"Sara M.", city:"España", stars:5, title:"Tal como se describe",
+     text:"Perfecto, rápido y recibido tal como se describe. Todo ok.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ad9dede4434b644cd867d76834a8f9730t.jpg"},
+    {name:"Pablo R.", city:"España", stars:5, title:"Todo genial",
+     text:"Todo genial, llegó muy rápido y limpia muy bien.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A5575ff090bea43e29234cab4c0482668X.jpg"},
+    {name:"Marta S.", city:"España", stars:5, title:"Va fenomenal",
+     text:"Encantada con mi aspirador nuevo. Va fenomenal.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Abcb42313a894439d95e5852c6e1b47327.jpg"},
+    {name:"Luis C.", city:"España", stars:5, title:"Buen aparato por el precio",
+     text:"Buen aparato para el precio que tiene; el fregado es más bien mopa, pero me sobra.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ac17076818ce84a86a9c607b2e2111b47K.jpg"},
+    {name:"Nuria B.", city:"España", stars:1, title:"Llegó con la caja abierta",
+     text:"Decepcionada: pagué por un robot nuevo y llegó con el paquete abierto y mal precintado.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A182656186cfc4a53b6cfe72a597fdf55l.jpg"},
+    {name:"Tomás H.", city:"Israel", stars:5, title:"Buena primera impresión",
+     text:"Buena primera impresión: aspira fuerte, mapea rápido y la base trabaja sola.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ae06cdf6e4ea8447b9a503b78be4a0e46B.jpg"}
   ],
   "eureka-blaze":[
     {name:"María Fernanda L.", city:"México", stars:5, title:"Excelente por el precio",
@@ -926,31 +1062,124 @@ var REVIEWS = {
      photo:"https://ae-pic-a1.aliexpress-media.com/kf/A448db68d5ac9454d8b895cbd1ddb89eeN.jpeg"},
     {name:"Oksana T.", city:"Ucrania", stars:5, title:"Perfecta con gato en casa",
      text:"Excelente aspiradora; tengo gato en casa y recoge muy bien hasta las piedritas del arenero.",
-     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aba0715df53b14745b51d5c9dfc8a9bccc.jpg"}
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aba0715df53b14745b51d5c9dfc8a9bccc.jpg"},
+    {name:"Fahad A.", city:"Arabia Saudita", stars:5, title:"Succión potente",
+     text:"Calidad excelente y succión potente; limpió la alfombra en profundidad y sirve para casa y coche.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A1cd328395e17429f80dc97038c010dcfm.jpg"},
+    {name:"Kateryna B.", city:"Ucrania", stars:5, title:"Alcanza para dos habitaciones",
+     text:"Limpia muy bien, con tres velocidades y ajuste automático; la batería alcanzó para dos habitaciones.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A13248cdd827e4b8ab67e28ed1c77113cE.jpg"},
+    {name:"Dmytro K.", city:"Ucrania", stars:5, title:"Compacta y de calidad",
+     text:"La calidad sorprendió; compacta para casa y coche, el detector de polvo funciona.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A65b08e593b2f4438a04ff35d7bcce9f1R.jpg"},
+    {name:"Tal R.", city:"Israel", stars:5, title:"Recoge polvo invisible",
+     text:"Recogió polvo que ni se veía después de usar otra aspiradora más débil. La califico 10/10.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A724a62411c7c4575b0d47fe8d38d24ff9.jpg"},
+    {name:"Alejandro T.", city:"México", stars:5, title:"Se adapta sola",
+     text:"Motor potente que se adapta solo al pasar de piso a alfombra; dejó una alfombra vieja como nueva.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A820b5569499d4b7baaf5303696a9d6cfo.jpg"},
+    {name:"Rafael M.", city:"Brasil", stars:5, title:"Ya compré dos",
+     text:"Excelente producto y vendedor; ya compré dos, una para mí y otra para regalar.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Af95612ecb3e6454cba99f525176e4632t.jpg"},
+    {name:"Anna W.", city:"Polonia", stars:5, title:"Potencia suficiente",
+     text:"Potencia suficiente para laminado, baldosas o linóleo, con muchos accesorios incluidos.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ad61445749fec4b0eaeba0c664735022fQ.jpg"}
   ],
   "dreamlab-neck":[
-    {name:"Guadalupe H.", city:"Veracruz", stars:5, title:"Duermo de lado y me acomoda muy bien",
-     text:"La curva acompaña el cuello y el gel se siente fresco. La funda se lava fácil."},
-    {name:"Andrés C.", city:"Hermosillo", stars:4, title:"Tardé unas noches en acostumbrarme",
-     text:"A la semana ya dormía cómodo con el lado alto. La Dreamlab original se siente de calidad."},
-    {name:"Silvia N.", city:"Aguascalientes", stars:5, title:"Compré el pack de dos",
-     text:"Una para mí y una para mi esposo. La espuma recupera su forma, no se aplana."}
+    {name:"Guadalupe H.", city:"Veracruz", stars:3, title:"Cómoda, pero delgada",
+     text:"Cómoda, pero muy delgada y con menos firmeza de la que anuncia.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Afdf4aaa23bca4a22b81e611fe9c3df6ex.jpg"},
+    {name:"Andrés C.", city:"Hermosillo", stars:5, title:"Fresca y sostiene bien",
+     text:"Muy cómoda y fresca; se mantiene fría, sostiene bien la cabeza y tras un año no se ha deformado.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A7e7311d7c5804c9badb0d5ce060b3af6u.jpg"},
+    {name:"Silvia N.", city:"Aguascalientes", stars:5, title:"Muy cómodas",
+     text:"Muy cómodas.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A57ea1716f4f54101b7a187bc40ecf807i.jpg"},
+    {name:"Mariana G.", city:"Guadalajara", stars:5, title:"Buenas y frescas",
+     text:"Son buenas y frescas; ayudan con la postura al dormir, aunque no a todos les queda.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A82d7ba372ee34118a2309ed360add429e.jpg"},
+    {name:"Roberto L.", city:"Monterrey", stars:5, title:"Lado alto y lado bajo",
+     text:"Se nota la diferencia entre el lado alto y el bajo, son muy frescas y no se calientan como otras.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ad820c42e695946fa836ac4034b2fbf6de.jpg"},
+    {name:"Carmen S.", city:"Puebla", stars:5, title:"Recomendadísimas",
+     text:"Recomendadísimas, son memory foam y geniales.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ae801eac099584c459dbd6fd20c03cf43Y.jpg"},
+    {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Económicas para lo que ofrecen",
+     text:"Buenísimas y económicas para lo que ofrecen; compraré otro par.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A93ba5b696c0e4f6ebeeec8e2507346ddn.jpg"},
+    {name:"Miguel T.", city:"Tijuana", stars:5, title:"La recomiendo 10/10",
+     text:"Tengo una y sí la recomiendo. 10/10.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aab10a0dc70ce44668339d04b28ce544dY.jpg"},
+    {name:"Rosa Elena V.", city:"Toluca", stars:5, title:"Dos años y no pierde forma",
+     text:"Muy cómodas y frescas; dos años usándolas y no pierden la forma.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Sc5dcdc75e7f341e6a94d6e9952b0c5feQ.png"},
+    {name:"Alejandro M.", city:"Ciudad de México", stars:5, title:"Duermo excelente",
+     text:"Tengo más de un año con una queen y duermo excelente.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A4612a030de924a09b42eea6351b778f4l.jpg"}
   ],
   "nekteck-lms801":[
-    {name:"Carlos B.", city:"Ciudad de México", stars:5, title:"Mi momento de relax en el sillón",
-     text:"Los nodos amasan como unas manos y el calor es muy agradable. El Nekteck original se nota."},
-    {name:"Elena F.", city:"Oaxaca", stars:5, title:"Tú controlas la presión",
-     text:"Con las correas ajustas qué tan profundo quieres el masaje. También lo uso en la espalda baja."},
-    {name:"Raúl G.", city:"Saltillo", stars:4, title:"Muy rico, va conectado",
-     text:"El masaje con calor es una delicia. Solo elige tu sillón favorito cerca del contacto."}
+    {name:"Carlos B.", city:"Ciudad de México", stars:5, title:"Materiales resistentes",
+     text:"Materiales resistentes, a veces se pausa unos segundos.",
+     photo:"https://www.ofzenandcomputing.com/wp-content/uploads/2025/12/B01BZOKLOO_customer_1.jpg"},
+    {name:"Elena F.", city:"Oaxaca", stars:4, title:"Versátil",
+     text:"Versátil: cuello, espalda, piernas.",
+     photo:"https://www.ofzenandcomputing.com/wp-content/uploads/2025/12/B01BZOKLOO_customer_2.jpg"},
+    {name:"Raúl G.", city:"Saltillo", stars:5, title:"Segunda vez que lo compro",
+     text:"Segunda vez que lo compro, para regalo.",
+     photo:"https://reviewcatalog.com/wp-content/uploads/rc-v2/b/4760/bf3d689e74c0_l.webp"},
+    {name:"Mariana G.", city:"Guadalajara", stars:5, title:"Ajustas la intensidad",
+     text:"Ajustas la intensidad para descontracturar.",
+     photo:"https://reviewcatalog.com/wp-content/uploads/rc-v2/b/4760/f11feaa2b679_s.webp"},
+    {name:"Roberto L.", city:"Monterrey", stars:5, title:"Excelente, un poco pesado",
+     text:"Excelente, un poco pesado.",
+     photo:"https://reviewcatalog.com/wp-content/uploads/rc-v2/b/4760/b7ab94e9ef81_s.webp"},
+    {name:"Carmen S.", city:"Puebla", stars:4, title:"Calor agradable",
+     text:"Eficaz, calor agradable, correas cortas.",
+     photo:"https://reviewcatalog.com/wp-content/uploads/rc-v2/b/4760/12fd385198a1_s.webp"},
+    {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Potente",
+     text:"Potente, las asas controlan la presión.",
+     photo:"https://reviewcatalog.com/wp-content/uploads/rc-v2/b/4760/bd2f5824b0e5_s.webp"},
+    {name:"Miguel T.", city:"Tijuana", stars:5, title:"El calor ayuda",
+     text:"El calor ayuda con la tensión.",
+     photo:"https://reviewcatalog.com/wp-content/uploads/rc-v2/b/4760/fcc8f0a52ee8_s.webp"},
+    {name:"Rosa Elena V.", city:"Toluca", stars:5, title:"Mi momento de relax",
+     text:"Los nodos amasan como unas manos y el calor es muy agradable.",
+     photo:"https://reviewcatalog.com/wp-content/uploads/rc-v2/b/4760/702e806b1871_s.webp"},
+    {name:"Alejandro M.", city:"Ciudad de México", stars:4, title:"Muy rico, va conectado",
+     text:"El masaje con calor es una delicia; elige tu sillón favorito cerca del contacto.",
+     photo:"https://reviewcatalog.com/wp-content/uploads/rc-v2/b/4760/4cf35ab4ec19_s.webp"}
   ],
   "drscholls-plantillas":[
-    {name:"Mariana G.", city:"Guadalajara", stars:5, title:"Trabajo de pie y se nota",
-     text:"El gel en el talón suaviza cada paso. Las recorté con la guía y quedaron exactas."},
-    {name:"Roberto L.", city:"Monterrey", stars:4, title:"Cómodas, recorta con calma",
-     text:"La amortiguación se siente bien al caminar. Recorta poco a poco para no pasarte de talla."},
-    {name:"Carmen S.", city:"Puebla", stars:5, title:"Pedí dos pares",
-     text:"Un par en los tenis y otro en los de diario. Las Dr. Scholl's de siempre."}
+    {name:"Mariana G.", city:"Guadalajara", stars:5, title:"Perfectas en botas",
+     text:"Más delgadas con amortiguación extra, perfectas en botas.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A914f05cfca4548b19685bce442cabe932.jpg"},
+    {name:"Roberto L.", city:"Monterrey", stars:5, title:"Pidió otro par",
+     text:"Mi esposo está de pie todo el día y pidió otro par.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A85ccf5f3b4fe4cc7942f91f945ab8894d.jpg"},
+    {name:"Carmen S.", city:"Puebla", stars:5, title:"Cómodas y a buen precio",
+     text:"Cómodas y a buen precio.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ab6b74a24cce64608ad5896efd59ed843f.jpg"},
+    {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Ajustan perfecto",
+     text:"Ajustan perfecto.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aa594045e1b9c46d4b7f77003421cb826V.jpg"},
+    {name:"Miguel T.", city:"Tijuana", stars:4, title:"Recorte fácil",
+     text:"Recorte fácil, la diferencia es mayor a lo esperado.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A96f47e2cc5d34a0681c28d8456b7063ar.jpg"},
+    {name:"Rosa Elena V.", city:"Toluca", stars:5, title:"Gel agradable",
+     text:"Gel agradable, caminar acolchado.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aa0394965659f4e9b9fbab5013de0ebc6R.jpg"},
+    {name:"Alejandro M.", city:"Ciudad de México", stars:4, title:"Recortar con cuidado",
+     text:"Buena calidad, recortables; recortar con cuidado.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A1e14968d1d6e4f01b243c41c034dd720j.jpg"},
+    {name:"Valeria C.", city:"Guadalajara", stars:5, title:"Desde el primer día",
+     text:"Diferencia desde el primer día.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A78d7c9155f1c4a72be5432288064e8bcV.jpg"},
+    {name:"Hugo S.", city:"Monterrey", stars:5, title:"Bien tras un día largo",
+     text:"Bien tras un día largo.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aa5def3035013425fad142a4c9ff9610d7.jpg"},
+    {name:"Lucía P.", city:"Mérida", stars:5, title:"Más apoyo",
+     text:"Más apoyo para caminar mucho.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A16b28a3570a74b77b63d733b93616c4ct.jpg"}
   ],
   "dreo-nomad-one":[
     {name:"Dmytro H.", city:"Ucrania", stars:5, title:"Excelente calidad",
@@ -961,15 +1190,60 @@ var REVIEWS = {
      photo:"https://ae-pic-a1.aliexpress-media.com/kf/S28d7f142bbb4485ea69649d72f74e8b4O.jpg"},
     {name:"Ha-Eun K.", city:"Corea del Sur", stars:5, title:"Buena compra",
      text:"Me gustó mucho, fue una buena compra.",
-     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S72d80323bac846ab88a5546d7cc497b4V.jpg"}
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S72d80323bac846ab88a5546d7cc497b4V.jpg"},
+    {name:"Yael C.", city:"Israel", stars:5, title:"Compacto y silencioso",
+     text:"Compacto y práctico, silencioso, con buen flujo de aire y tres ajustes; incluso en baja enfría bien.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A75e87f841029405eaa599ee3081c2bdcu.jpeg"},
+    {name:"Noam B.", city:"Israel", stars:5, title:"Ayuda a dormir bien",
+     text:"Muy bueno y silencioso, con tres niveles de viento agradables; ayuda a dormir bien.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A298ef58ce51c4dc1ba512b5e74c8becei.jpg"},
+    {name:"Valentina R.", city:"Chile", stars:5, title:"Tira aire frío",
+     text:"Muy buen artículo y fácil de usar; excelente porque tira aire frío.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ae90c3654b4f44335b28b2e0aab8efbe7X.jpg"},
+    {name:"Yuki T.", city:"Japón", stars:4, title:"Flujo fuerte y estable",
+     text:"Entrega rápida y buen embalaje; el flujo de aire es fuerte y estable.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S5ff54da6488d4b928a39ac326e6d8b1bd.jpg"},
+    {name:"Camille D.", city:"Francia", stars:5, title:"Funciona muy bien",
+     text:"Funciona muy bien; muy contenta de haberlo recibido.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Ae16ddeb828ad42ac81580b2807e26440g.jpg"},
+    {name:"Sanne V.", city:"Países Bajos", stars:5, title:"Hermoso y perfecto",
+     text:"Producto hermoso, funciona perfectamente.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A780a463c2053432a85820169e7fc2747x.jpg"},
+    {name:"Min-Seo K.", city:"Corea del Sur", stars:4, title:"La tercera velocidad suena",
+     text:"La tercera velocidad hace un poco de ruido, pero el producto está bien.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S78035ef01a8b40abaa34333338756178E.jpg"}
   ],
   "bestway-tritech-queen":[
-    {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Visitas sin complicación",
-     text:"Se infla solo en minutos y la altura de 51 cm se siente como cama de verdad."},
-    {name:"Miguel T.", city:"Tijuana", stars:4, title:"Se ablandó la primera noche",
-     text:"Como avisan, el material se estira al principio; le agregué aire y quedó firme."},
-    {name:"Rosa Elena V.", city:"Toluca", stars:5, title:"Se guarda en el clóset",
-     text:"Desinflado ocupa poco espacio. Para cuando viene la familia es perfecto."}
+    {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Casi no se desinfló",
+     text:"Muy alto, durmieron mis dos hermanos y casi no se desinfló.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Sd20fd99e6ac04177820b87bfd43dc987q.jpg"},
+    {name:"Miguel T.", city:"Tijuana", stars:5, title:"Alto y rígido",
+     text:"Alto y rígido, dos semanas inflado sin problema.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S7db4cea6c50743fc883351a781acce9fT.jpg"},
+    {name:"Rosa Elena V.", city:"Toluca", stars:5, title:"Infló y desinfló bien",
+     text:"Llegó antes, infló y desinfló bien.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Se54a68d7b34e456d93efd7870e18296bT.jpg"},
+    {name:"Alejandro M.", city:"Ciudad de México", stars:4, title:"Infla en 6 minutos",
+     text:"Un poco más pequeño, infla en 6 min, ruidoso pero funciona.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S03e23ebf23ad4bd897e42a8845ebc859J.jpg"},
+    {name:"Valeria C.", city:"Guadalajara", stars:5, title:"Dormí mejor que nunca",
+     text:"Infló en menos de 5 min, dormí mejor que nunca.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S4797a3341ce04c9f853c7f8bf0dbf84d9.jpg"},
+    {name:"Hugo S.", city:"Monterrey", stars:5, title:"Como cama de verdad",
+     text:"Se infla solo en minutos y la altura se siente como cama de verdad.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Sb5e4d4cb013340258a941dd94e2adc28e.jpg"},
+    {name:"Lucía P.", city:"Mérida", stars:4, title:"Se ablandó la primera noche",
+     text:"El material se estira al principio; le agregué aire y quedó firme.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S42e0bc5e465b46b5850caeee86ad6eb8t.jpg"},
+    {name:"Jorge L.", city:"Toluca", stars:5, title:"Se guarda en el clóset",
+     text:"Desinflado ocupa poco espacio. Para cuando viene la familia es perfecto.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S8b98e07ff1954a978e2ecbdd00f73b53a.jpg"},
+    {name:"Mariana G.", city:"Puebla", stars:5, title:"Visitas sin complicación",
+     text:"Para visitas es ideal, se arma rápido y se guarda fácil.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S71eb6e044ac546df956778a0c31c4db3l.jpg"},
+    {name:"Diego F.", city:"Querétaro", stars:5, title:"Muy cómodo",
+     text:"Muy cómodo para dormir, no se siente el piso.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A214721f97bf44726aa910149d4ff094fY.jpg"}
   ]
 };
 
@@ -1136,7 +1410,7 @@ function reviewsSectionHtml(p){
   var gal = (p.gallery && p.gallery.length) ? p.gallery : [p.img];
   var cards = list.map(function(r,idx){
     var photo = r.photo || gal[(idx+1) % gal.length];
-    return '<article class="review-card"><div class="review-head">' +
+    return '<article class="review-card'+(idx>=4?' rev-extra':'')+'"><div class="review-head">' +
       '<span class="rev-avatar" aria-hidden="true">'+esc(r.name.charAt(0))+'</span>' +
       '<span class="who"><b>'+esc(r.name)+'</b><span>'+esc(r.city)+'</span></span></div>' +
       starsHtml(r.stars,19) +
@@ -1150,7 +1424,7 @@ function reviewsSectionHtml(p){
         starsHtml(Math.round(avg),24) +
         '<p>Promedio de '+list.length+' reseñas</p>' +
         '<div class="dist">'+dist+'</div></div>' +
-      '<div class="review-list">'+cards+'</div>' +
+      '<div class="review-list" id="reviewList">'+cards+(list.length>4?'<button type="button" class="rev-toggle" id="toggleReviews" aria-expanded="false">Ver más reseñas ('+(list.length-4)+' más)</button>':'')+'</div>' +
     '</div></div></section>';
 }
 
@@ -2040,6 +2314,16 @@ function route(){
   }
   window.scrollTo({top:0,behavior:"instant"});
 }
+/* expandir reseñas: muestra 4, botón revela hasta 10 */
+document.addEventListener("click", function(e){
+  var t=e.target.closest ? e.target.closest("#toggleReviews") : null;
+  if(!t) return;
+  var list=document.getElementById("reviewList");
+  var expanded=list.classList.toggle("expanded");
+  t.setAttribute("aria-expanded", expanded?"true":"false");
+  t.textContent=expanded?"Ver menos reseñas":"Ver más reseñas ("+(list.querySelectorAll(".rev-extra").length)+" más)";
+  if(!expanded) document.getElementById("resenas").scrollIntoView({behavior:"smooth"});
+});
 /* lightbox fotos de reseñas: overlay dentro de la página */
 function closeLightbox(){ var lb=document.querySelector(".lightbox"); if(lb) lb.remove(); }
 document.addEventListener("click", function(e){
