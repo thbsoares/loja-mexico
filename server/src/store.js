@@ -27,6 +27,7 @@ export class Store {
   }
   createOrder(order) { this.data.orders[order.id] = order; this.save(); return order; }
   getOrder(id) { return this.data.orders[id] || null; }
+  listOrders() { return Object.values(this.data.orders).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))); }
   updateOrder(id, changes) {
     const o = this.data.orders[id];
     if (!o) return null;

@@ -21,6 +21,7 @@ export function configDesdeEnv(env = process.env) {
     xpagClientId: env.XPAG_CLIENT_ID || (mode === 'sandbox' ? SANDBOX_KEYS.id : ''),
     xpagClientSecret: env.XPAG_CLIENT_SECRET || (mode === 'sandbox' ? SANDBOX_KEYS.secret : ''),
     dataFile: env.DATA_FILE || path.join(ROOT, 'data', 'orders.json'),
+    adminToken: env.ADMIN_TOKEN || '',
   };
   if (mode === 'production') {
     const faltan = [];
@@ -38,6 +39,7 @@ export function crearApp(config) {
   const store = new Store(config.dataFile);
   const xpag = crearAdaptadorXPag(config);
   const indexHtml = fs.readFileSync(path.join(ROOT, 'public', 'index.html'));
+  const adminHtml = fs.readFileSync(path.join(ROOT, 'public', 'admin.html'));
 
   function json(res, status, obj) {
     res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
@@ -123,6 +125,45 @@ export function crearApp(config) {
       if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
         return res.end(indexHtml);
+      }
+
+
+      if (req.method === 'GET' && (p === '/admin' || p === '/admin.html')) {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' });
+        return res.end(adminHtml);
+      }
+      if (p.startsWith('/api/admin/')) {
+        const token = req.headers['x-admin-token'] || '';
+        if (!config.adminToken) return json(res, 503, { error: 'ADMIN_TOKEN não configurado no servidor' });
+        const a = Buffer.from(String(token)); const b = Buffer.from(config.adminToken);
+        if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return json(res, 401, { error: 'token inválido' });
+        if (req.method === 'GET' && p === '/api/admin/orders') {
+          const orders = store.listOrders().map((o) => { refrescar(o); return o; });
+          const pagos = orders.filter((o) => ['pago','enviado','entregue'].includes(o.status));
+          return json(res, 200, {
+            xpagMode: config.xpagMode,
+            resumo: {
+              pedidos: orders.length,
+              pagos: pagos.length,
+              aguardando: orders.filter((o) => o.status === 'aguardando_pagamento').length,
+              receitaPaga: pagos.reduce((t, o) => t + (o.total || 0), 0),
+              ticketMedio: pagos.length ? Math.round(pagos.reduce((t, o) => t + (o.total || 0), 0) / pagos.length) : 0,
+            },
+            orders,
+          });
+        }
+        const mAdminStatus = p.match(/^\/api\/admin\/orders\/([\w-]+)\/status$/);
+        if (req.method === 'POST' && mAdminStatus) {
+          const order = store.getOrder(mAdminStatus[1]);
+          if (!order) return json(res, 404, { error: 'pedido não encontrado' });
+          const { status, tracking } = await leerJson(req);
+          if (!['aguardando_pagamento','pago','enviado','entregue','cancelado','falhou','expirou'].includes(status)) {
+            return json(res, 400, { error: 'status inválido' });
+          }
+          store.updateOrder(order.id, { status, ...(tracking !== undefined ? { tracking: String(tracking).slice(0,120) } : {}), updatedAt: new Date().toISOString() });
+          return json(res, 200, { ok: true, order: store.getOrder(order.id) });
+        }
+        return json(res, 404, { error: 'rota admin não encontrada' });
       }
 
       if (req.method === 'POST' && p === '/api/orders') {
