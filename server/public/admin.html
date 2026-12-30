@@ -68,7 +68,7 @@ function render(){
     const items=[...(o.lines||[]).map(l=>`${esc(l.label)} ×${l.qty}`),...(o.bumpLines||[]).map(b=>'+ '+esc(b.title))].join('<br>');
     const charge=o.charge?(o.method==='SPEI'?('CLABE '+esc(o.charge.clabe||'')):('Ref. OXXO '+esc(o.charge.reference||''))):'sem cobrança';
     return `<div class="order">
-      <h3>${esc(o.id)} <span class="badge ${esc(o.status)}">${esc(o.status)}</span> <span class="mut">${esc(o.method)} · ${money(o.total)} · ${new Date(o.createdAt).toLocaleString('pt-BR')}</span></h3>
+      <h3>${esc(o.id)} <span class="badge ${esc(o.status)}">${esc(o.status)}</span> <span class="mut">${esc(o.method)}${o.discount?` · desconto SPEI -${money(o.discount)}`:''} · ${money(o.total)} · ${new Date(o.createdAt).toLocaleString('pt-BR')}</span></h3>
       <div>${items}</div>
       <p class="mut"><b>${esc(c.name)}</b> · ${esc(c.email)} · WhatsApp ${esc(c.whatsapp)}<br>
       ${esc(c.street)}, ${esc(c.colonia)}, ${esc(c.city)}/${esc(c.state)} CP ${esc(c.postalCode)}<br>${charge}${o.tracking?'<br>Rastreio: '+esc(o.tracking):''}</p>

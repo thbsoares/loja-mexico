@@ -124,6 +124,8 @@ section.block{padding:56px 0 8px}
 .msi-table td:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
 .msi-table tr:last-child td{border-bottom:0}
 .msi-note{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+.spei-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--teal-d);font-weight:700;margin-top:4px}
+.spei-badge{background:var(--teal);color:#fff;font-weight:800;font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .pay-logo.tarjeta{background:#12212b;color:#fff}
 .pay-method.disabled{opacity:.62;cursor:not-allowed;background:#fafafa}
 .soon-badge{background:var(--amber);color:var(--ink);font-weight:800;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap;vertical-align:2px}
@@ -820,7 +822,8 @@ var PRODUCTS = [
 ];
 
 var PAYMENT_FAQ = [
-  ["¿Cómo pago si no tengo tarjeta?","No necesitas tarjeta. Al finalizar tu pedido eliges pagar en efectivo en cualquier OXXO con una referencia, o por transferencia SPEI desde tu banca en línea o app."],
+  ["¿Cómo pago si no tengo tarjeta?","No necesitas tarjeta. Al finalizar tu pedido eliges pagar en efectivo en cualquier OXXO con una referencia, o por transferencia SPEI desde tu banca en línea o app. Pagando por SPEI tienes 10% de descuento sobre el total de tu pedido."],
+  ["¿Cómo funciona el 10% de descuento pagando por SPEI?","Al elegir transferencia SPEI en el checkout, descontamos automáticamente el 10% del subtotal de tu pedido (productos y extras). El monto exacto a transferir ya viene con el descuento aplicado. En OXXO pagas el precio de lista, sin descuento."],
   ["¿Cuándo envían mi pedido?","Tu pedido se prepara y se envía después de que se confirma tu pago. El plazo de entrega de " + CONFIG.deliveryDays + " se cuenta desde esa confirmación."],
   ["¿Cuánto tiempo tengo para pagar?","Tu referencia de pago tiene vigencia de " + CONFIG.paymentDeadlineHours + " horas. Si vence, puedes generar un pedido nuevo sin problema."],
   ["¿Puedo pagar a meses sin intereses con tarjeta de crédito?","Muy pronto: estamos habilitando el pago con tarjeta de crédito a 3, 6, 9 y 12 meses sin intereses con tarjetas participantes. Disponible próximamente — hoy paga en OXXO o SPEI, sin necesidad de tarjeta."],
@@ -1024,6 +1027,15 @@ function money2(n){ return "$" + n.toLocaleString("es-MX",{minimumFractionDigits
 /* MSI (meses sin intereses) — apenas exibição para avaliação do dono;
    o gateway atual (XPag) não processa cartão. Não entra no cálculo. */
 var MSI_MONTHS = [3,6,9,12];
+/* SPEI -10% (decisão do dono 2026-12-30): desconto sobre subtotal no servidor;
+   OXXO e MSI usam preço de lista. Espelha SPEI_DISCOUNT_RATE do catalog.js. */
+var SPEI_DISCOUNT_RATE = 0.10;
+function round2(n){ return Math.round(n*100)/100; }
+function speiPrice(price){ return round2(price*(1-SPEI_DISCOUNT_RATE)); }
+function speiLineHtml(price){
+  return '<span class="spei-line">SPEI -10%: <b>'+money2(speiPrice(price))+'</b>' +
+    '<span class="spei-badge">Pagando por SPEI</span></span>';
+}
 function msiLineHtml(price){
   return '<span class="msi-line">o 12 meses sin intereses de <b>'+money2(price/12)+'</b>' +
     '<span class="msi-badge">Tarjeta de crédito</span></span>';
@@ -1032,7 +1044,9 @@ function msiBoxHtml(price){
   var rows = MSI_MONTHS.map(function(m){
     return '<tr><td>'+m+' meses sin intereses</td><td>'+money2(price/m)+' / mes</td></tr>';
   }).join("");
-  return '<div class="msi-box"><p class="msi-title">Meses sin intereses con tarjetas de crédito participantes</p>' +
+  return '<div class="msi-box">' + speiLineHtml(price) +
+    '<p class="msi-note">El descuento del 10% se aplica al total de tu pedido al pagar por SPEI. En OXXO pagas el precio de lista.</p>' +
+    '<p class="msi-title" style="margin-top:14px">Meses sin intereses con tarjetas de crédito participantes</p>' +
     '<table class="msi-table">'+rows+'</table>' +
     '<p class="msi-note">Disponible próximamente — hoy paga en OXXO o SPEI.</p></div>';
 }
@@ -1120,7 +1134,7 @@ function productCard(p){
       '<div class="price-row"><span class="price-now">'+money(pack.price)+'</span>' +
       (pack.was>pack.price ? '<span class="price-was">'+money(pack.was)+'</span>' +
       '<span class="price-off">-'+offPct(pack)+'%</span>' : '') + '</div>' +
-      msiLineHtml(pack.price) +
+      speiLineHtml(pack.price) + msiLineHtml(pack.price) +
       '<span class="price-note">Paga en OXXO o SPEI · '+(CONFIG.shipping===0?"Envío gratis":"Envío "+money(CONFIG.shipping))+'</span>' +
       '<a class="btn btn-cta" href="#/p/'+p.id+'">Ver oferta</a>' +
     '</div></article>';
@@ -1371,14 +1385,20 @@ function availableBumps(){
   if(hasElectro && bumpAvailable(garantia) && list.indexOf(garantia)===-1) list.push(garantia);
   return list.slice(0,2);
 }
-function orderTotals(){
+function selectedPayMethod(){
+  var r = $('input[name="pay"]:checked');
+  return r ? r.value : "oxxo";
+}
+function orderTotals(method){
   var t = cartTotals();
   t.bumps = availableBumps().filter(function(b){ return !!selectedBumps[b.id]; });
   t.bumps.forEach(function(b){
     t.subtotal += b.price;
     t.was += (b.was || b.price);
   });
-  t.total = t.subtotal + t.shipping;
+  t.method = method || "oxxo";
+  t.discount = t.method === "spei" ? round2(t.subtotal * SPEI_DISCOUNT_RATE) : 0;
+  t.total = round2(t.subtotal - t.discount + t.shipping);
   return t;
 }
 function bumpMediaHtml(b){
@@ -1432,8 +1452,9 @@ function cartItemHtml(it, idx, editable){
 function totalsHtml(t){
   return '<div class="total-row"><span>Subtotal</span><span>'+money(t.subtotal)+'</span></div>' +
     (t.was>t.subtotal ? '<div class="total-row" style="color:var(--teal-d);font-weight:700"><span>Ahorro total</span><span>−'+money(t.was-t.subtotal)+'</span></div>' : '') +
+    (t.discount>0 ? '<div class="total-row" style="color:var(--teal-d);font-weight:800"><span>Descuento SPEI -10%</span><span>−'+money2(t.discount)+'</span></div>' : '') +
     '<div class="total-row"><span>Envío</span><span class="'+(t.shipping===0?"free-ship":"")+'">'+(t.shipping===0?"GRATIS":money(t.shipping))+'</span></div>' +
-    '<div class="total-row grand"><span>Total a pagar</span><span>'+money(t.total)+'</span></div>';
+    '<div class="total-row grand"><span>Total a pagar</span><span>'+(t.discount>0?money2(t.total):money(t.total))+'</span></div>';
 }
 function renderCart(){
   var t = orderTotals();
@@ -1553,9 +1574,9 @@ function summaryInnerHtml(t){
 function refreshCheckoutTotals(){
   var summary = $("#coSummary"), payBtn = $("#payBtn");
   if(!summary && !payBtn) return;
-  var t = orderTotals();
+  var t = orderTotals(selectedPayMethod());
   if(summary) summary.innerHTML = summaryInnerHtml(t);
-  if(payBtn) payBtn.textContent = "Generar mi referencia de pago · " + money(t.total);
+  if(payBtn) payBtn.textContent = "Generar mi referencia de pago · " + (t.discount>0?money2(t.total):money(t.total));
   $all("[data-bump]").forEach(function(cb){
     cb.checked = !!selectedBumps[cb.getAttribute("data-bump")];
     var label = cb.closest("label");
@@ -1604,10 +1625,10 @@ function renderCheckout(){
     '<p class="sub">Tu pedido se envía en cuanto se confirma el pago. Entrega en '+CONFIG.deliveryDays+' desde la confirmación.</p>' +
     '<div class="pay-methods">' +
       '<label class="pay-method"><span class="pm-head"><input type="radio" name="pay" value="oxxo" checked>' +
-        '<span class="pay-logo oxxo">OXXO</span><span><span class="pm-title">Efectivo en OXXO</span><br><span class="pm-sub">Te damos una referencia y pagas en caja, en cualquier OXXO.</span></span></span>' +
+        '<span class="pay-logo oxxo">OXXO</span><span><span class="pm-title">Efectivo en OXXO</span><br><span class="pm-sub">Te damos una referencia y pagas en caja, en cualquier OXXO. Precio de lista, sin descuento.</span></span></span>' +
         '<span class="pm-steps" data-steps="oxxo">'+payStepsHtml("oxxo")+'</span></label>' +
       '<label class="pay-method"><span class="pm-head"><input type="radio" name="pay" value="spei">' +
-        '<span class="pay-logo spei">SPEI</span><span><span class="pm-title">Transferencia SPEI</span><br><span class="pm-sub">Desde tu app o banca en línea, con CLABE y referencia.</span></span></span>' +
+        '<span class="pay-logo spei">SPEI</span><span><span class="pm-title">Transferencia SPEI</span><br><span class="pm-sub">Desde tu app o banca en línea, con CLABE y referencia. <b>10% de descuento</b> sobre tu pedido.</span></span></span>' +
         '<span class="pm-steps" data-steps="spei" hidden>'+payStepsHtml("spei")+'</span></label>' +
       '<label class="pay-method disabled" aria-disabled="true"><span class="pm-head"><input type="radio" name="pay" value="tarjeta" disabled>' +
         '<span class="pay-logo tarjeta">MSI</span><span><span class="pm-title">Tarjeta de crédito a meses sin intereses</span> <span class="soon-badge">Próximamente</span><br><span class="pm-sub">3, 6, 9 o 12 meses sin intereses con tarjetas de crédito participantes. Disponible próximamente — hoy paga en OXXO o SPEI.</span></span></span></label>' +
@@ -1624,6 +1645,7 @@ function renderCheckout(){
   $all('input[name="pay"]').forEach(function(r){
     r.addEventListener("change", function(){
       $all(".pm-steps").forEach(function(s){ s.hidden = s.getAttribute("data-steps") !== r.value; });
+      refreshCheckoutTotals();
     });
   });
 
@@ -1658,7 +1680,7 @@ function renderCheckout(){
     if(!ok){ firstBad.focus(); firstBad.scrollIntoView({behavior:"smooth", block:"center"}); toast("Revisa los campos marcados para continuar."); return; }
 
     var method = $('input[name="pay"]:checked').value;
-    var totals = orderTotals();
+    var totals = orderTotals(method);
     var payload = {
       method: method.toUpperCase(),
       items: cart.map(function(it){ return { id: it.id, pack: it.pack, qty: it.qty, variant: it.variant || null }; }),
@@ -1670,7 +1692,7 @@ function renderCheckout(){
     };
     var order = {
       id: null, nombre: nombre.split(" ")[0], fullName: nombre, email: email, method: method,
-      total: totals.total, subtotal: totals.subtotal, was: totals.was, shipping: totals.shipping,
+      total: totals.total, subtotal: totals.subtotal, discount: totals.discount, was: totals.was, shipping: totals.shipping,
       items: cart.map(function(it){
         var p = byId(it.id), pk = p.packs[it.pack];
         return { name:p.name, detail:pk.label + (it.variant ? " · " + it.variant : ""),

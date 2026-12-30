@@ -4,6 +4,8 @@
 // Regra Thiago (2026-12-30): só produto ORIGINAL, o mais popular/vendido
 // no México, foto e info do fabricante. Nada genérico/paralelo.
 export const SHIPPING_MXN = 0; // envío gratis provisório
+// Decisão do dono (2026-12-30): SPEI -10% sobre subtotal; OXXO preço de lista.
+export const SPEI_DISCOUNT_RATE = 0.10;
 
 export const PRODUCTS = {
   // Cocina
@@ -51,7 +53,7 @@ export const BUMPS = {
 function bad(msg) { return Object.assign(new Error(msg), { status: 400 }); }
 
 /** Recalcula o pedido a partir de ids. Nunca usa total/preço do cliente. */
-export function calcularPedido({ items, bumps }) {
+export function calcularPedido({ items, bumps, method }) {
   if (!Array.isArray(items) || items.length === 0) throw bad('items é obrigatório');
   if (items.length > 20) throw bad('items demais');
   const lines = items.map((it) => {
@@ -76,5 +78,11 @@ export function calcularPedido({ items, bumps }) {
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0)
                  + bumpLines.reduce((s, b) => s + b.price, 0);
   const shipping = SHIPPING_MXN;
-  return { lines, bumpLines, subtotal, shipping, total: subtotal + shipping, currency: 'MXN' };
+  const metodo = String(method || '').toUpperCase();
+  const round2 = (n) => Math.round(n * 100) / 100;
+  const discount = metodo === 'SPEI' ? round2(subtotal * SPEI_DISCOUNT_RATE) : 0;
+  const total = round2(subtotal - discount + shipping);
+  return { lines, bumpLines, subtotal, discount,
+           discountRate: discount ? SPEI_DISCOUNT_RATE : 0,
+           method: metodo || null, shipping, total, currency: 'MXN' };
 }

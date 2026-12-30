@@ -71,7 +71,8 @@ export function crearApp(config) {
     refrescar(order);
     return {
       id: order.id, status: order.status, method: order.method,
-      total: order.total, currency: 'MXN', sandbox: order.sandbox,
+      subtotal: order.subtotal, discount: order.discount || 0,
+      shipping: order.shipping, total: order.total, currency: 'MXN', sandbox: order.sandbox,
       items: order.lines.map((l) => ({ label: l.label, qty: l.qty, lineTotal: l.lineTotal })),
       bumps: order.bumpLines.map((b) => ({ title: b.title, price: b.price })),
       charge: order.charge && {
@@ -171,12 +172,13 @@ export function crearApp(config) {
         const method = String(body.method || '').toUpperCase();
         if (!['SPEI', 'OXXO'].includes(method)) throw Object.assign(new Error('method deve ser SPEI ou OXXO'), { status: 400 });
         const customer = validarCliente(body.customer);
-        const calc = calcularPedido(body); // total do cliente é ignorado
+        const calc = calcularPedido({ ...body, method }); // total do cliente é ignorado
         const id = `cs-${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
         const order = store.createOrder({
           id, status: 'aguardando_pagamento', method, customer,
           lines: calc.lines, bumpLines: calc.bumpLines,
-          subtotal: calc.subtotal, shipping: calc.shipping, total: calc.total,
+          subtotal: calc.subtotal, discount: calc.discount, discountRate: calc.discountRate,
+          shipping: calc.shipping, total: calc.total,
           sandbox: config.xpagMode === 'sandbox', charge: null,
           createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
         });

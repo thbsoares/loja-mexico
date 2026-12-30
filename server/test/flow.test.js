@@ -15,3 +15,16 @@ test('sandbox é o padrão; produção exige chaves e URL pública', () => {
   assert.equal(configDesdeEnv({}).xpagMode, 'sandbox');
   assert.throws(() => configDesdeEnv({ XPAG_MODE: 'production' }), /XPAG_CLIENT_ID/);
 });
+test('SPEI -10% sobre subtotal; OXXO preço de lista', () => {
+  const spei = calcularPedido({ items: [{ id: 'oster-air-fryer', pack: 0, qty: 1 }], method: 'SPEI' });
+  assert.equal(spei.subtotal, 1399);
+  assert.equal(spei.discount, 139.9);
+  assert.equal(spei.total, 1259.1);
+  const oxxo = calcularPedido({ items: [{ id: 'oster-air-fryer', pack: 0, qty: 1 }], method: 'OXXO' });
+  assert.equal(oxxo.discount, 0);
+  assert.equal(oxxo.total, 1399);
+  const comBump = calcularPedido({ items: [{ id: 'dreamlab-neck', pack: 1 }], bumps: ['nekteck-bump'], method: 'spei' });
+  assert.equal(comBump.subtotal, 1498);
+  assert.equal(comBump.discount, 149.8);
+  assert.equal(comBump.total, 1348.2);
+});
