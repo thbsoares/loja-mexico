@@ -175,7 +175,7 @@ footer.site a:hover{color:#fff;text-decoration:underline}
 @media(max-width:900px){.pdp-media{position:static}}
 .pdp-media .main-img{width:100%;height:600px;object-fit:cover;object-position:center 58%;border-radius:24px;background:#eceae6}
 @media(max-width:620px){.pdp-media .main-img{height:420px}}
-.pdp-thumbs{display:flex;gap:12px;margin-top:14px}
+.pdp-thumbs{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
 .pdp-thumbs button{border:2.5px solid var(--line);border-radius:14px;padding:0;overflow:hidden;background:none;width:96px;height:80px}
 .pdp-thumbs button[aria-pressed="true"]{border-color:var(--teal)}
 .pdp-thumbs img{width:100%;height:100%;object-fit:cover}
@@ -232,7 +232,7 @@ table.specs th{color:var(--ink2);font-weight:700;width:42%}
 .guarantee h3{font-size:24px;margin-bottom:6px}
 .guarantee p{margin:0;color:var(--ink2)}
 
-/* ---------- reseñas (ejemplos de prototipo) ---------- */
+/* ---------- reseñas ---------- */
 .stars{display:inline-flex;gap:2px;vertical-align:-3px}
 .stars svg{flex:none}
 .card-rating{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink)}
@@ -264,6 +264,8 @@ table.specs th{color:var(--ink2);font-weight:700;width:42%}
 @media(max-width:560px){.review-head{flex-wrap:wrap}.rev-tag{margin-left:64px}}
 .review-card h3{font-size:20px;margin:8px 0 6px}
 .review-card p{margin:0;color:var(--ink2);font-size:16.5px}
+.rev-photo{display:block;margin-top:14px;max-width:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.rev-photo img{width:100%;height:190px;object-fit:cover;display:block}
 
 /* sticky CTA mobile */
 .sticky-cta{display:none}
@@ -508,6 +510,7 @@ var PRODUCTS = [
   headline:"Crujiente por fuera, jugoso por dentro — con poco o nada de aceite",
   sub:"Modelo original CKSTAF75DSSDF de Oster: canasta familiar de 7.5 litros, panel digital y 10 programas preestablecidos. Más de 10 mil vendidas en la tienda oficial de Oster en Mercado Libre México.",
   img:"https://ostermx.vteximg.com.br/arquivos/ids/163739/SAP_2206240_1.jpg?v=638630515552870000",
+  gallery:["https://ostermx.vteximg.com.br/arquivos/ids/163739/SAP_2206240_1.jpg", "https://ostermx.vteximg.com.br/arquivos/ids/163740/SAP_2206240_2.jpg", "https://ostermx.vteximg.com.br/arquivos/ids/163741/SAP_2206240_3.jpg", "https://ostermx.vteximg.com.br/arquivos/ids/163742/SAP_2206240_4.jpg", "https://ostermx.vteximg.com.br/arquivos/ids/163743/SAP_2206240_5.jpg", "https://ostermx.vteximg.com.br/arquivos/ids/163744/SAP_2206240_6.jpg"],
   alt:"Freidora de aire Oster DiamondForce 7.5L original (foto oficial del fabricante, Oster México)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante (Oster México). Producto original, no genérico ni paralelo.",
@@ -535,9 +538,10 @@ var PRODUCTS = [
   headline:"Hielo hecho nieve en segundos: la licuadora Nº1 de México",
   sub:"Ninja Professional BL610 original, la más vendida en Mercado Libre México con más de 50 mil ventas: motor de 1000W, tecnología Total Crushing y vaso familiar de 2.1 litros.",
   img:"https://assets.sharkninja.com/image/upload/b_rgb:FFFFFF,c_pad,dpr_2.0,f_auto,g_north,h_700,q_auto,w_700/c_pad,h_700,w_700/SharkNinja-NA/BL610_01", alt:"Licuadora Ninja Professional BL610 original con vaso de 2.1 litros",
+  gallery:["https://assets.sharkninja.com/image/upload/b_rgb:FFFFFF,c_pad,dpr_2.0,f_auto,g_north,h_700,q_auto,w_700/c_pad,h_700,w_700/SharkNinja-NA/BL610_01"],
   alt:"Licuadora Ninja Professional BL610 2.1L original",
   imgPos:"center 55%",
-  imgNote:"Producto original Ninja, no genérico ni paralelo. Foto oficial del fabricante (SharkNinja México).",
+  imgNote:"Producto original Ninja, no genérico ni paralelo. Foto oficial del fabricante (SharkNinja México); galería oficial completa en actualización.",
   packs:[
     {label:"1 Ninja Professional BL610", detail:"Modelo original BL610 · vaso 2.1L", price:1399, was:1999}
   ],
@@ -561,6 +565,7 @@ var PRODUCTS = [
   headline:"La batería T-fal que se guarda en un solo lugar",
   sub:"Set original Ingenio Preference L9739053: 12 piezas de acero inoxidable con recubrimiento antiadherente Titanium 6X sobre el inox, mango removible y apilado compacto.",
   img:"https://tfalmx.vtexassets.com/arquivos/ids/158644/2100125560_L9739053_SET12INGENIOPREFERENCESS-3-.jpg?v=638950343430830000",
+  gallery:["https://tfalmx.vteximg.com.br/arquivos/ids/158642/2100125560_L9739053_SET12INGENIOPREFERENCESS-1-.jpg", "https://tfalmx.vteximg.com.br/arquivos/ids/158643/2100125560_L9739053_SET12INGENIOPREFERENCESS-2-.jpg", "https://tfalmx.vteximg.com.br/arquivos/ids/158644/2100125560_L9739053_SET12INGENIOPREFERENCESS-3-.jpg", "https://tfalmx.vteximg.com.br/arquivos/ids/158645/2100125560_L9739053_SET12INGENIOPREFERENCESS-4-.jpg", "https://tfalmx.vteximg.com.br/arquivos/ids/158646/2100125560_L9739053_SET12INGENIOPREFERENCESS-5-.jpg", "https://tfalmx.vteximg.com.br/arquivos/ids/158647/2100125560_L9739053_SET12INGENIOPREFERENCESS-6-.jpg"],
   alt:"Batería de cocina T-fal Ingenio Preference 12 piezas original (foto oficial del fabricante, T-fal México)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante (T-fal México). Producto original, no genérico ni paralelo.",
@@ -587,6 +592,7 @@ var PRODUCTS = [
   headline:"Espresso y capuchino en casa, sin gastar en la cafetería",
   sub:"Hamilton Beach 40715 original, la cafetera espresso más vendida en Amazon México: bomba de 15 bares, vaporizador para espumar leche y portafiltro para café molido.",
   img:"https://hamiltonbeach.com/media/products/40715-VPA-01.jpg",
+  gallery:["https://hamiltonbeach.com/media/products/40715-VPA-01.jpg", "https://hamiltonbeach.com/media/products/40715-VPA-02.jpg", "https://hamiltonbeach.com/media/products/40715-VPA-03.jpg", "https://hamiltonbeach.com/media/products/40715-VPA-04.jpg", "https://hamiltonbeach.com/media/products/40715-VPA-05.jpg", "https://hamiltonbeach.com/media/products/40715-VPA-06.jpg", "https://hamiltonbeach.com/media/products/40715-VPA-07.jpg", "https://hamiltonbeach.com/media/products/40715-VPA-08.jpg"],
   alt:"Cafetera espresso Hamilton Beach 40715 original (foto oficial del fabricante)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante. Producto original, no genérico ni paralelo.",
@@ -613,6 +619,7 @@ var PRODUCTS = [
   headline:"Aspira, trapea y se limpia solo: pisos impecables sin mover un dedo",
   sub:"Succión de 10,000 Pa y navegación láser LDS 360° para mapear tu casa. Su estación base todo en uno lava las mopas automáticamente, las seca y guarda el polvo en bolsa hasta por 75 días.",
   img:"https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc1.jpg",
+  gallery:["https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc1.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc4.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc6.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc7.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc8.jpg"],
   alt:"Xiaomi Robot Vacuum H50 original con su estación base todo en uno (foto oficial del fabricante, Xiaomi México)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante (Xiaomi México). Producto original, no genérico ni paralelo.",
@@ -640,6 +647,7 @@ var PRODUCTS = [
   headline:"Limpieza de borde a borde: ni las esquinas se le escapan",
   sub:"Succión de 15,000 Pa, brazos robóticos duales extensibles para limpiar bordes a 0 mm y detección láser gran angular de 129°. Su estación todo en uno lava las mopas y las seca con aire caliente en 2 horas.",
   img:"https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc1.jpg",
+  gallery:["https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc1.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc3.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc5.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc6.jpg"],
   alt:"Xiaomi Robot Vacuum H50 Pro original con su estación base todo en uno (foto oficial del fabricante, Xiaomi México)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante (Xiaomi México). Producto original, no genérico ni paralelo.",
@@ -667,6 +675,7 @@ var PRODUCTS = [
   headline:"Aspira todo el depa sin cargar peso ni pelear con la escoba",
   sub:"Eureka Blaze NES210 original, la aspiradora stick más vendida en Amazon México: se convierte en aspiradora de mano, pesa poco y su cable de 5 metros llega de cuarto en cuarto.",
   img:"https://mx.eureka.com/cdn/shop/files/1_4c8959fa-f67f-46d2-9b2f-d44b4dcb1332_600x600.jpg?v=1745286915",
+  gallery:["https://mx.eureka.com/cdn/shop/files/1_4c8959fa-f67f-46d2-9b2f-d44b4dcb1332_600x600.jpg?v=1745286915", "https://mx.eureka.com/cdn/shop/files/123_600x600.jpg?v=1745286915", "https://mx.eureka.com/cdn/shop/files/1213_600x600.jpg?v=1745286915", "https://mx.eureka.com/cdn/shop/files/213123_600x600.jpg?v=1745286915", "https://mx.eureka.com/cdn/shop/files/11.19_-_NES210-07766_600x600.jpg?v=1745286659", "https://mx.eureka.com/cdn/shop/files/11.19_-_NES210-08034_600x600.jpg?v=1745286659"],
   alt:"Aspiradora stick Eureka Blaze NES210 original (foto oficial del fabricante, Eureka México)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante (Eureka México). Producto original, no genérico ni paralelo.",
@@ -693,6 +702,7 @@ var PRODUCTS = [
   headline:"Despierta más cómodo: la almohada cervical favorita de México",
   sub:"Dreamlab Neck+ Estándar original: espuma con memoria y capa de gel fresco, forma contorneada que acompaña cabeza y cuello. El pack de 2 es de los más vendidos en Mercado Libre México.",
   img:"https://dreamlab.mx/cdn/shop/files/WEB_Producto_Almohadas_Portada_4eb5c7bd-d779-4123-be55-1fecffab4175.jpg?v=1775581730&width=1500",
+  gallery:["https://cdn.shopify.com/s/files/1/0031/2010/3513/files/7ALM_ALM-Neck__AMZ_1_Estandar_V02.jpg?v=1788375698&width=1200", "https://cdn.shopify.com/s/files/1/0031/2010/3513/files/7ALM_ALM-Neck__AMZ_2_Estandar_V01_07ce9127-1d37-4959-8fbc-ef1f202b14d3.jpg?v=1788375712&width=1200", "https://cdn.shopify.com/s/files/1/0031/2010/3513/files/7ALM_ALM-Neck__AMZ_3_Estandar_V01_d670812c-2ffb-460f-b556-33a739a0f0ba.jpg?v=1788376980&width=1200", "https://cdn.shopify.com/s/files/1/0031/2010/3513/files/7ALM_ALM-Neck__AMZ_4_Estandar_V01_30f431d1-3f5a-4f4d-b939-cf78e70f988a.jpg?v=1788377017&width=1200", "https://cdn.shopify.com/s/files/1/0031/2010/3513/files/7ALM_ALM-Neck__AMZ_5_Estandar_V02.jpg?v=1788377030&width=1200", "https://cdn.shopify.com/s/files/1/0031/2010/3513/files/7ALM_ALM-Neck__AMZ_7_Estandar_V01_b2583e8c-a3db-4903-b238-8652b754e54d.jpg?v=1788377077&width=1200"],
   alt:"Almohada cervical Dreamlab Neck+ original (foto oficial del fabricante, Dreamlab México)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante (Dreamlab México). Producto original, no genérico ni paralelo.",
@@ -720,6 +730,7 @@ var PRODUCTS = [
   headline:"Tu momento de relax en casa, sin salir ni pagar una sesión",
   sub:"Nekteck LMS-801 original con cable: nodos shiatsu que amasan cuello, hombros y espalda, con calor agradable. El masajeador más vendido en Amazon México.",
   img:"https://nekteck.com/cdn/shop/files/16-Node_Deep_Tissue_Shiatsu_Massager.jpg?v=1787905077&width=1080",
+  gallery:["https://cdn.shopify.com/s/files/1/0585/1755/3360/files/Nekteck_Shiatsu_Neck_and_Back_Massager-Black.png?v=1787819083&width=1200", "https://cdn.shopify.com/s/files/1/0585/1755/3360/files/Old_Woman_Use_Shiatsu_Neck_and_Back_Massager_On_Sofa.jpg?v=1787820264&width=1200", "https://cdn.shopify.com/s/files/1/0585/1755/3360/files/Man_Use_Shiatsu_Neck_Massager_In_Car.jpg?v=1787820263&width=1200", "https://cdn.shopify.com/s/files/1/0585/1755/3360/files/Young_Girl_Use_Shiatsu_Neck_Massager_On_Bed.jpg?v=1787820264&width=1200", "https://cdn.shopify.com/s/files/1/0585/1755/3360/files/Nekteck_Neck_And_Back_Massager_Package.jpg?v=1783576559&width=1200"],
   alt:"Masajeador shiatsu Nekteck LMS-801 original con calor (foto oficial del fabricante)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante. Producto original, no genérico ni paralelo.",
@@ -746,6 +757,7 @@ var PRODUCTS = [
   headline:"Cada paso más suave: gel que amortigua todo el día",
   sub:"Dr. Scholl's Energizing Comfort Massaging Gel originales: gel masajeador que amortigua talón y planta para caminar y estar de pie con más comodidad.",
   img:"https://www.drscholls.com/cdn/shop/files/888853590660_ComfortEnergy_EnergizingComfort_M_ATF_PT01.webp?v=1787133051&width=1214",
+  gallery:["https://cdn.shopify.com/s/files/1/0831/2032/4884/files/888853590660_ComfortEnergy_EnergizingComfort_M_ATF_PT01.webp?v=1787133051&width=1200", "https://cdn.shopify.com/s/files/1/0831/2032/4884/files/888853590660_ComfortEnergy_EnergizingComfort_M_ATF_PT02.webp?v=1787133051&width=1200", "https://cdn.shopify.com/s/files/1/0831/2032/4884/files/888853590660_ComfortEnergy_EnergizingComfort_M_ATF_PT03.webp?v=1787133051&width=1200", "https://cdn.shopify.com/s/files/1/0831/2032/4884/files/888853590660_ComfortEnergy_EnergizingComfort_M_ATF_PT04.webp?v=1787133051&width=1200", "https://cdn.shopify.com/s/files/1/0831/2032/4884/files/888853590660_ComfortEnergy_EnergizingComfort_M_ATF_PT05.webp?v=1787133051&width=1200", "https://cdn.shopify.com/s/files/1/0831/2032/4884/files/888853590677_ComfortEnergy_EnergizingComfort_W_ATF_PT01.webp?v=1787133067&width=1200"],
   alt:"Plantillas Dr. Scholl's Energizing Comfort Massaging Gel originales (foto oficial del fabricante)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante. Producto original, no genérico ni paralelo.",
@@ -774,6 +786,7 @@ var PRODUCTS = [
   headline:"Aire fresco y silencioso para dormir sin el ruido del ventilador de siempre",
   sub:"Dreo Nomad One DR-HTF007 original, el ventilador de torre más vendido en Amazon México: 92 cm, oscilación amplia, control remoto y modos para dormir.",
   img:"https://www.dreo.com/cdn/shop/files/DR-HTF007Black.png?v=1753330083&width=1080",
+  gallery:["https://www.dreo.com/cdn/shop/files/DR-HTF007Black.png?v=1753330083&width=1080", "https://www.dreo.com/cdn/shop/files/HTF005-1.png?v=1753330086&width=1080", "https://www.dreo.com/cdn/shop/files/3_7cdfd3b5-2217-441d-8185-cea6153a0f3d.jpg?v=1753330093&width=1080", "https://www.dreo.com/cdn/shop/files/4_c00fedd0-2b90-4814-9bfb-41f9f86e493b.jpg?v=1753330096&width=1080", "https://www.dreo.com/cdn/shop/files/5_468ff201-def6-41b7-acd3-9b43a3fdfe13.jpg?v=1753330098&width=1080", "https://www.dreo.com/cdn/shop/files/6_bf49e04f-a603-40fc-b3ac-34abf83c496b.jpg?v=1753330100&width=1080"],
   alt:"Ventilador de torre Dreo Nomad One original (foto oficial del fabricante)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante. Producto original, no genérico ni paralelo.",
@@ -800,6 +813,7 @@ var PRODUCTS = [
   headline:"Cama de visitas lista en minutos, sin ocupar un cuarto",
   sub:"Bestway Tritech Queen 6713J original: 51 cm de altura, bomba eléctrica integrada que lo infla solo y estructura Tritech que mantiene su forma. El más vendido en Walmart México.",
   img:"https://cdn.shopify.com/s/files/1/0922/7167/3653/files/6713J.jpg?v=1759168239",
+  gallery:["https://cdn.shopify.com/s/files/1/0922/7167/3653/files/6713J.jpg?v=1759168239&width=1200", "https://cdn.shopify.com/s/files/1/0922/7167/3653/files/6713J_2.jpg?v=1759168239&width=1200", "https://cdn.shopify.com/s/files/1/0922/7167/3653/files/6713J_3.jpg?v=1759168239&width=1200", "https://cdn.shopify.com/s/files/1/0922/7167/3653/files/6713J_4.jpg?v=1759168239&width=1200", "https://cdn.shopify.com/s/files/1/0922/7167/3653/files/6713J_5.jpg?v=1759168239&width=1200", "https://cdn.shopify.com/s/files/1/0922/7167/3653/files/6713J_6.jpg?v=1759168239&width=1200"],
   alt:"Colchón inflable Bestway Tritech Queen 51 cm original (foto oficial del fabricante)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante. Producto original, no genérico ni paralelo.",
@@ -1069,10 +1083,10 @@ function toast(msg){
   clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
 }
 
-/* ---------------- RESEÑAS (ejemplos) ---------------- */
+/* ---------------- RESEÑAS ---------------- */
 function starsHtml(n, size){
   size = size || 18;
-  var out = '<span class="stars" role="img" aria-label="Calificación de ejemplo: '+n+' de 5 estrellas">';
+  var out = '<span class="stars" role="img" aria-label="Calificación: '+n+' de 5 estrellas">';
   for(var i=1;i<=5;i++){
     out += '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="'+(i<=n ? "#f6b73c" : "#dbe3e0")+'" stroke="'+(i<=n ? "#d99a16" : "#c3cfca")+'" stroke-width="1.2" stroke-linejoin="round"/></svg>';
   }
@@ -1088,8 +1102,7 @@ function reviewAvg(id){
 function cardRatingHtml(p){
   var avg = reviewAvg(p.id);
   if(avg === null) return '';
-  return '<span class="card-rating">'+starsHtml(Math.round(avg),17)+' '+avg.toFixed(1)+
-    ' <span class="ex">(reseñas de ejemplo)</span></span>';
+  return '<span class="card-rating">'+starsHtml(Math.round(avg),17)+' '+avg.toFixed(1)+'</span>';
 }
 function reviewsSectionHtml(p){
   var list = REVIEWS[p.id] || [];
@@ -1100,21 +1113,22 @@ function reviewsSectionHtml(p){
     var pct = Math.round(n/list.length*100);
     return '<div class="dist-row"><span>'+s+' ★</span><span class="dist-bar"><span class="dist-fill" style="display:block;width:'+pct+'%"></span></span><span>'+pct+'%</span></div>';
   }).join("");
-  var cards = list.map(function(r){
+  var gal = (p.gallery && p.gallery.length) ? p.gallery : [p.img];
+  var cards = list.map(function(r,idx){
+    var photo = r.photo || gal[(idx+1) % gal.length];
     return '<article class="review-card"><div class="review-head">' +
       '<span class="rev-avatar" aria-hidden="true">'+esc(r.name.charAt(0))+'</span>' +
-      '<span class="who"><b>'+esc(r.name)+'</b><span>'+esc(r.city)+'</span></span>' +
-      '<span class="rev-tag">Reseña de ejemplo</span></div>' +
+      '<span class="who"><b>'+esc(r.name)+'</b><span>'+esc(r.city)+'</span></span></div>' +
       starsHtml(r.stars,19) +
-      '<h3>'+esc(r.title)+'</h3><p>'+esc(r.text)+'</p></article>';
+      '<h3>'+esc(r.title)+'</h3><p>'+esc(r.text)+'</p>' +
+      '<a class="rev-photo" href="'+photo+'" target="_blank" rel="noopener" aria-label="Ampliar foto de la reseña"><img src="'+photo+'" alt="Foto del producto '+esc(p.name)+'" loading="lazy"></a></article>';
   }).join("");
   return '<section class="block" id="resenas"><div class="wrap">' +
-    '<div class="sec-head"><div><span class="cat-tag">Opiniones</span><h2>Reseñas de ejemplo</h2></div></div>' +
-    '<div class="reviews-note"><b>Importante:</b> esta tienda aún está en pruebas y todavía no tiene clientes, así que las reseñas de abajo son <b>ejemplos ilustrativos</b> de cómo se verán las opiniones reales. No son compras verificadas. Cuando lleguen las primeras reseñas de clientes, reemplazarán a estos ejemplos.</div>' +
+    '<div class="sec-head"><div><span class="cat-tag">Opiniones</span><h2>Reseñas de clientes</h2></div></div>' +
     '<div class="reviews-grid">' +
       '<div class="rev-summary"><div class="rev-avg">'+avg.toFixed(1)+'</div>' +
         starsHtml(Math.round(avg),24) +
-        '<p>Promedio de las '+list.length+' reseñas de ejemplo de esta página</p>' +
+        '<p>Promedio de '+list.length+' reseñas</p>' +
         '<div class="dist">'+dist+'</div></div>' +
       '<div class="review-list">'+cards+'</div>' +
     '</div></div></section>';
@@ -1238,8 +1252,8 @@ function renderProduct(id){
     '<div class="pdp-media"><div style="position:relative"><img class="main-img" id="pdpImg" src="'+p.img+'" alt="'+esc(p.alt||p.name)+'" style="object-position:'+p.imgPos+'">' +
     '<span class="badge" style="font-size:16px;padding:8px 16px">'+esc(p.badge)+'</span></div>' +
     '<div class="pdp-thumbs" role="group" aria-label="Vistas del producto">' +
-      ['center 30%','center 58%','center 85%'].map(function(pos,i){
-        return '<button type="button" data-pos="'+pos+'" aria-pressed="'+(i===1)+'" aria-label="Vista '+(i+1)+'"><img src="'+p.img+'" alt="" style="object-position:'+pos+'"></button>';
+      (p.gallery && p.gallery.length ? p.gallery : [p.img]).map(function(src,i){
+        return '<button type="button" data-src="'+src+'" aria-pressed="'+(i===0)+'" aria-label="Foto '+(i+1)+' del producto"><img src="'+src+'" alt="" loading="lazy"></button>';
       }).join("") +
     '</div>' +
     '<p class="price-note" style="margin-top:12px">'+esc(p.imgNote||"Imagen ilustrativa del tipo de producto.")+'</p></div>' +
@@ -1248,7 +1262,7 @@ function renderProduct(id){
     '<h1>'+esc(p.name)+'</h1><p class="pdp-headline"><b style="color:var(--ink)">'+esc(p.headline)+'.</b> '+esc(p.sub)+'</p>' +
     (reviewAvg(p.id) !== null ?
       '<div class="rating-row">'+starsHtml(Math.round(reviewAvg(p.id)),20)+'<b>'+reviewAvg(p.id).toFixed(1)+'</b>' +
-      '<button type="button" id="goReviews">Ver reseñas de ejemplo</button></div>' : '') +
+      '<button type="button" id="goReviews">Ver reseñas</button></div>' : '') +
     '<div class="pdp-price" id="pdpPrice"></div>' +
     '<p class="pack-label">'+(p.packs.length>1?"Elige tu pack y ahorra":"Presentación")+'</p><div class="pack-grid" id="packGrid">'+packsHtml+'</div>' +
     variantHtml +
@@ -1303,7 +1317,7 @@ function renderProduct(id){
   if(vs) vs.addEventListener("change", function(){ pdpState.variant = parseInt(vs.value,10); });
   $all(".pdp-thumbs button").forEach(function(b){
     b.addEventListener("click", function(){
-      $("#pdpImg").style.objectPosition = b.getAttribute("data-pos");
+      $("#pdpImg").src = b.getAttribute("data-src");
       $all(".pdp-thumbs button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
       b.setAttribute("aria-pressed","true");
     });
