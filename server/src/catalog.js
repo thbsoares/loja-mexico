@@ -10,9 +10,13 @@ export const PRODUCTS = {
   'licuadora-pro': { name: 'Licuadora profesional 2.1L', packs: [
     { label: '1 licuadora profesional 2.1L', price: 1499 },
     { label: '2 licuadoras profesionales', price: 2799 } ] },
-  'robot-xiaomi': { name: 'Robot aspiradora Xiaomi', packs: [
-    { label: '1 robot aspiradora Xiaomi', price: 2899 },
-    { label: '2 robots aspiradora Xiaomi', price: 5399 } ] },
+  // Xiaomi originais (últimos lançamentos oficiais no México, mi.com/mx
+  // 2026-12-30). Preço = oficial Xiaomi México por enquanto; preço final
+  // depende do fornecedor. Sem pack de 2 robots.
+  'xiaomi-h50': { name: 'Xiaomi Robot Vacuum H50', packs: [
+    { label: '1 Xiaomi Robot Vacuum H50', price: 6999 } ] },
+  'xiaomi-h50-pro': { name: 'Xiaomi Robot Vacuum H50 Pro', packs: [
+    { label: '1 Xiaomi Robot Vacuum H50 Pro', price: 8999 } ] },
   'almohada-cervical': { name: 'Almohada cervical ergonómica', packs: [
     { label: '1 almohada cervical', price: 699 },
     { label: '2 almohadas cervicales', price: 999 } ] },
