@@ -114,6 +114,19 @@ section.block{padding:56px 0 8px}
 .price-was{color:var(--ink2);text-decoration:line-through;font-weight:600}
 .price-off{background:#fdeadd;color:var(--cta-d);font-weight:800;font-size:14px;padding:3px 9px;border-radius:999px}
 .price-note{font-size:14.5px;color:var(--ink2)}
+.msi-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--teal-d);font-weight:600;margin-top:4px}
+.msi-line b{font-weight:800}
+.msi-badge{background:var(--teal-soft);color:var(--teal-d);font-weight:800;font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.msi-box{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.msi-box .msi-title{font-weight:800;font-size:16px;margin:0 0 10px}
+.msi-table{width:100%;border-collapse:collapse;font-size:15.5px}
+.msi-table td{padding:7px 4px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.msi-table td:last-child{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+.msi-table tr:last-child td{border-bottom:0}
+.msi-note{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+.pay-logo.tarjeta{background:#12212b;color:#fff}
+.pay-method.disabled{opacity:.62;cursor:not-allowed;background:#fafafa}
+.soon-badge{background:var(--amber);color:var(--ink);font-weight:800;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap;vertical-align:2px}
 .card .btn{margin-top:12px}
 
 /* cómo pagar */
@@ -810,6 +823,7 @@ var PAYMENT_FAQ = [
   ["¿Cómo pago si no tengo tarjeta?","No necesitas tarjeta. Al finalizar tu pedido eliges pagar en efectivo en cualquier OXXO con una referencia, o por transferencia SPEI desde tu banca en línea o app."],
   ["¿Cuándo envían mi pedido?","Tu pedido se prepara y se envía después de que se confirma tu pago. El plazo de entrega de " + CONFIG.deliveryDays + " se cuenta desde esa confirmación."],
   ["¿Cuánto tiempo tengo para pagar?","Tu referencia de pago tiene vigencia de " + CONFIG.paymentDeadlineHours + " horas. Si vence, puedes generar un pedido nuevo sin problema."],
+  ["¿Puedo pagar a meses sin intereses con tarjeta de crédito?","Muy pronto: estamos habilitando el pago con tarjeta de crédito a 3, 6, 9 y 12 meses sin intereses con tarjetas participantes. Disponible próximamente — hoy paga en OXXO o SPEI, sin necesidad de tarjeta."],
   ["¿Puedo pagar al recibir?","Por el momento no manejamos pago contra entrega. El pago anticipado en OXXO o SPEI nos permite preparar y enviar tu pedido de inmediato al confirmarse."],
   ["¿Qué pasa si quiero cambiar o devolver?","Tienes " + CONFIG.guaranteeDays + " días desde que recibes tu producto para solicitar cambio o devolución si llega dañado, defectuoso o no es lo que pediste. Conserva tu comprobante de pago."],
   ["¿Puedo agregar extras a mi pedido?","Sí. Al finalizar tu compra puedes agregar accesorios, un segundo producto con descuento o garantía extendida. Todo se paga en una sola referencia OXXO o SPEI y viaja en el mismo envío, sin cobranzas separadas."]
@@ -1006,6 +1020,22 @@ var lastOrder = null;
 function $(s, el){ return (el||document).querySelector(s); }
 function $all(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); }
 function money(n){ return "$" + n.toLocaleString("es-MX") + " MXN"; }
+function money2(n){ return "$" + n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2}) + " MXN"; }
+/* MSI (meses sin intereses) — apenas exibição para avaliação do dono;
+   o gateway atual (XPag) não processa cartão. Não entra no cálculo. */
+var MSI_MONTHS = [3,6,9,12];
+function msiLineHtml(price){
+  return '<span class="msi-line">o 12 meses sin intereses de <b>'+money2(price/12)+'</b>' +
+    '<span class="msi-badge">Tarjeta de crédito</span></span>';
+}
+function msiBoxHtml(price){
+  var rows = MSI_MONTHS.map(function(m){
+    return '<tr><td>'+m+' meses sin intereses</td><td>'+money2(price/m)+' / mes</td></tr>';
+  }).join("");
+  return '<div class="msi-box"><p class="msi-title">Meses sin intereses con tarjetas de crédito participantes</p>' +
+    '<table class="msi-table">'+rows+'</table>' +
+    '<p class="msi-note">Disponible próximamente — hoy paga en OXXO o SPEI.</p></div>';
+}
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function offPct(p){ return Math.round((1 - p.price/p.was)*100); }
@@ -1090,6 +1120,7 @@ function productCard(p){
       '<div class="price-row"><span class="price-now">'+money(pack.price)+'</span>' +
       (pack.was>pack.price ? '<span class="price-was">'+money(pack.was)+'</span>' +
       '<span class="price-off">-'+offPct(pack)+'%</span>' : '') + '</div>' +
+      msiLineHtml(pack.price) +
       '<span class="price-note">Paga en OXXO o SPEI · '+(CONFIG.shipping===0?"Envío gratis":"Envío "+money(CONFIG.shipping))+'</span>' +
       '<a class="btn btn-cta" href="#/p/'+p.id+'">Ver oferta</a>' +
     '</div></article>';
@@ -1294,7 +1325,8 @@ function updatePdpPrice(p){
     '<div class="price-row"><span class="price-now">'+money(pk.price)+'</span>' +
     (pk.was>pk.price ? '<span class="price-was" style="font-size:19px">'+money(pk.was)+'</span>' +
     '<span class="price-off" style="font-size:16px">Ahorras '+money(pk.was-pk.price)+' ('+offPct(pk)+'%)</span>' : '') + '</div>' +
-    '<span class="per">'+esc(pk.label)+' · '+(CONFIG.shipping===0?"Envío gratis":"Envío "+money(CONFIG.shipping))+' · Paga en OXXO o SPEI, sin tarjeta</span>';
+    '<span class="per">'+esc(pk.label)+' · '+(CONFIG.shipping===0?"Envío gratis":"Envío "+money(CONFIG.shipping))+' · Paga hoy en OXXO o SPEI</span>' +
+    msiBoxHtml(pk.price);
   var sp = $("#stickyPrice"); if(sp) sp.textContent = money(pk.price);
 }
 </script>
@@ -1577,6 +1609,8 @@ function renderCheckout(){
       '<label class="pay-method"><span class="pm-head"><input type="radio" name="pay" value="spei">' +
         '<span class="pay-logo spei">SPEI</span><span><span class="pm-title">Transferencia SPEI</span><br><span class="pm-sub">Desde tu app o banca en línea, con CLABE y referencia.</span></span></span>' +
         '<span class="pm-steps" data-steps="spei" hidden>'+payStepsHtml("spei")+'</span></label>' +
+      '<label class="pay-method disabled" aria-disabled="true"><span class="pm-head"><input type="radio" name="pay" value="tarjeta" disabled>' +
+        '<span class="pay-logo tarjeta">MSI</span><span><span class="pm-title">Tarjeta de crédito a meses sin intereses</span> <span class="soon-badge">Próximamente</span><br><span class="pm-sub">3, 6, 9 o 12 meses sin intereses con tarjetas de crédito participantes. Disponible próximamente — hoy paga en OXXO o SPEI.</span></span></span></label>' +
     '</div>' +
     bumpPanelHtml() +
     '<div class="note-box" lang="pt-BR"><b>Modo de teste sandbox XPag:</b> o botão abaixo cria o pedido no servidor Casa Suave, que recalcula o total e gera a CLABE SPEI / referência OXXO na XPag (sandbox enquanto XPAG_MODE=sandbox), já com os extras somados na cobrança única. <b>Nenhum pagamento real — não pague o código gerado.</b> Na próxima tela dá para simular o pagamento aprovado.</div>' +
