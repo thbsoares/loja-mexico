@@ -1,0 +1,8 @@
+# Deploy no Railway via GitHub (repo conectado ao serviço).
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "npm start"
+healthcheckPath = "/health"
+restartPolicyType = "on_failure"
