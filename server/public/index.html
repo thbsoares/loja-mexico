@@ -101,8 +101,8 @@ section.block{padding:56px 0 8px}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s,transform .18s}
 .card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
-.card-media{position:relative;background:#eceae6}
-.card-media img{width:100%;height:300px;object-fit:cover;object-position:center 60%}
+.card-media{position:relative;background:#fff}
+.card-media img{width:100%;height:300px;object-fit:contain;object-position:center;background:#fff;padding:10px}
 .badge{position:absolute;top:14px;left:14px;background:var(--cta);color:#fff;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px}
 .badge.teal{background:var(--teal)}
 .card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -173,12 +173,12 @@ footer.site a:hover{color:#fff;text-decoration:underline}
 @media(max-width:900px){.pdp{grid-template-columns:1fr;gap:26px}}
 .pdp-media{position:sticky;top:96px}
 @media(max-width:900px){.pdp-media{position:static}}
-.pdp-media .main-img{width:100%;height:600px;object-fit:cover;object-position:center 58%;border-radius:24px;background:#eceae6}
+.pdp-media .main-img{width:100%;height:600px;object-fit:contain;object-position:center;border-radius:24px;background:#fff;border:1px solid var(--line);padding:18px}
 @media(max-width:620px){.pdp-media .main-img{height:420px}}
 .pdp-thumbs{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
-.pdp-thumbs button{border:2.5px solid var(--line);border-radius:14px;padding:0;overflow:hidden;background:none;width:96px;height:80px}
+.pdp-thumbs button{border:2.5px solid var(--line);border-radius:14px;padding:4px;overflow:hidden;background:#fff;width:96px;height:80px}
 .pdp-thumbs button[aria-pressed="true"]{border-color:var(--teal)}
-.pdp-thumbs img{width:100%;height:100%;object-fit:cover}
+.pdp-thumbs img{width:100%;height:100%;object-fit:contain;background:#fff}
 .pdp-info h1{font-size:clamp(32px,4.4vw,46px);font-weight:800;letter-spacing:-.5px;margin:8px 0 10px}
 .pdp-headline{font-size:20px;color:var(--ink2);margin:0 0 20px}
 .pdp-price{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:20px}
@@ -264,8 +264,11 @@ table.specs th{color:var(--ink2);font-weight:700;width:42%}
 @media(max-width:560px){.review-head{flex-wrap:wrap}.rev-tag{margin-left:64px}}
 .review-card h3{font-size:20px;margin:8px 0 6px}
 .review-card p{margin:0;color:var(--ink2);font-size:16.5px}
-.rev-photo{display:block;margin-top:14px;max-width:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.rev-photo img{width:100%;height:190px;object-fit:cover;display:block}
+.rev-photo{display:block;margin-top:14px;max-width:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;padding:0;cursor:zoom-in;width:100%;text-align:left}
+.rev-photo img{width:100%;height:190px;object-fit:contain;background:#fff;display:block}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(10,18,24,.88);display:flex;align-items:center;justify-content:center;padding:24px}
+.lightbox img{max-width:min(1100px,96vw);max-height:92dvh;object-fit:contain;background:#fff;border-radius:16px}
+.lightbox-x{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
 
 /* sticky CTA mobile */
 .sticky-cta{display:none}
@@ -289,7 +292,7 @@ table.specs th{color:var(--ink2);font-weight:700;width:42%}
 .icon-btn{background:var(--bg);border:0;width:46px;height:46px;border-radius:50%;font-size:22px;display:flex;align-items:center;justify-content:center}
 .drawer-body{flex:1;overflow-y:auto;padding:20px 22px}
 .cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.cart-item img{width:78px;height:78px;object-fit:cover;border-radius:12px;flex:none}
+.cart-item img{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:12px;flex:none}
 .cart-item .ci-main{flex:1;min-width:0}
 .cart-item b{font-size:16.5px;display:block;line-height:1.3}
 .cart-item .ci-detail{color:var(--ink2);font-size:14.5px}
@@ -305,7 +308,7 @@ table.specs th{color:var(--ink2);font-weight:700;width:42%}
 .free-ship{color:var(--teal-d);font-weight:800}
 .cross h3{font-size:19px;margin:24px 0 12px}
 .cross-item{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:12px;margin-bottom:10px}
-.cross-item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.cross-item img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:10px}
 .cross-item .x-main{flex:1;min-width:0}
 .cross-item b{font-size:15.5px;display:block;line-height:1.3}
 .cross-item span{color:var(--ink2);font-size:14.5px}
@@ -355,7 +358,7 @@ input.field.invalid,select.field.invalid{border-color:var(--red)}
 .bump{display:flex;gap:14px;align-items:center;border:2px dashed var(--amber);background:#fff7e8;border-radius:16px;padding:16px;cursor:pointer;margin-bottom:12px;min-height:76px}
 .bump.on{border-style:solid;border-color:var(--teal);background:var(--teal-soft)}
 .bump input{width:28px;height:28px;accent-color:var(--teal);flex:none}
-.bump img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none}
+.bump img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:12px;flex:none}
 .bump-ico{width:64px;height:64px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .bump-main{flex:1;min-width:0}
 .bump-title{font-weight:800;font-size:17px;display:block;line-height:1.3}
@@ -368,7 +371,7 @@ input.field.invalid,select.field.invalid{border-color:var(--red)}
 .modal-overlay{position:fixed;inset:0;background:rgba(18,33,43,.62);z-index:70;display:flex;align-items:center;justify-content:center;padding:18px}
 .modal{position:relative;background:#fff;border-radius:24px;max-width:540px;width:100%;max-height:calc(100dvh - 36px);overflow-y:auto;box-shadow:0 30px 70px rgba(0,0,0,.35)}
 .modal-x{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.94)}
-.modal-img{width:100%;height:230px;object-fit:cover}
+.modal-img{width:100%;height:230px;object-fit:contain;background:#fff}
 .modal-pad{padding:26px 28px 28px}
 @media(max-width:560px){.modal-pad{padding:22px 20px 24px}.modal-img{height:190px}}
 .modal-pad h2{font-size:clamp(26px,5vw,32px);font-weight:800;margin:6px 0 10px}
@@ -618,8 +621,8 @@ var PRODUCTS = [
   short:"El último lanzamiento Xiaomi en México: aspira y trapea solo, y su estación lava las mopas por ti.",
   headline:"Aspira, trapea y se limpia solo: pisos impecables sin mover un dedo",
   sub:"Succión de 10,000 Pa y navegación láser LDS 360° para mapear tu casa. Su estación base todo en uno lava las mopas automáticamente, las seca y guarda el polvo en bolsa hasta por 75 días.",
-  img:"https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc1.jpg",
-  gallery:["https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc1.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc4.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc6.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc7.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc8.jpg"],
+  img:"https://i02.appmifile.com/296_item_mx/18/05/2026/e0739d1d98f737f6fc4d6df185f90701.png",
+  gallery:["https://i02.appmifile.com/296_item_mx/18/05/2026/e0739d1d98f737f6fc4d6df185f90701.png", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc1.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc4.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc6.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc7.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50/pc/xiaomirobotvacumh50_pc8.jpg"],
   alt:"Xiaomi Robot Vacuum H50 original con su estación base todo en uno (foto oficial del fabricante, Xiaomi México)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante (Xiaomi México). Producto original, no genérico ni paralelo.",
@@ -646,8 +649,8 @@ var PRODUCTS = [
   short:"La versión Pro del último lanzamiento Xiaomi: 15,000 Pa y brazos robóticos que limpian hasta el borde.",
   headline:"Limpieza de borde a borde: ni las esquinas se le escapan",
   sub:"Succión de 15,000 Pa, brazos robóticos duales extensibles para limpiar bordes a 0 mm y detección láser gran angular de 129°. Su estación todo en uno lava las mopas y las seca con aire caliente en 2 horas.",
-  img:"https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc1.jpg",
-  gallery:["https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc1.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc3.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc5.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc6.jpg"],
+  img:"https://i02.appmifile.com/336_item_mx/18/05/2026/d254c6cd60c038f79efa82bb8b7c4ae8.png",
+  gallery:["https://i02.appmifile.com/336_item_mx/18/05/2026/d254c6cd60c038f79efa82bb8b7c4ae8.png", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc1.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc3.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc5.jpg", "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-robot-vacuum-h50-pro/pc/robotvacuumh50protp_pc6.jpg"],
   alt:"Xiaomi Robot Vacuum H50 Pro original con su estación base todo en uno (foto oficial del fabricante, Xiaomi México)",
   imgPos:"center 55%",
   imgNote:"Foto oficial del fabricante (Xiaomi México). Producto original, no genérico ni paralelo.",
@@ -847,29 +850,34 @@ var PAYMENT_FAQ = [
 ];
 
 /* ============================================================
-   REVIEWS DE EXEMPLO (Thiago): a loja ainda NÃO tem clientes,
-   então estas avaliações são textos ilustrativos de protótipo,
-   sinalizados como "ejemplo" na página. NÃO são compras reais
-   nem verificadas. Quando existirem reviews reais, substitua
-   os textos aqui (nome, cidade, nota, título, texto) e remova
-   os avisos de exemplo em reviewsSectionHtml/productCard.
+   REVIEWS (Thiago): protótipo visual. 6 produtos usam reviews
+   reais com foto coletados do AliExpress (modelos equivalentes,
+   texto parafraseado em ES, autor genérico + país); os demais
+   seguem textos ilustrativos. NÃO são compras da Casa Suave.
+   Trocar por reviews de clientes reais antes de vender.
    ============================================================ */
 var REVIEWS = {
   "oster-air-fryer":[
-    {name:"Mariana G.", city:"Guadalajara", stars:5, title:"La Oster original, papas crujientes",
-     text:"La canasta de 7.5 litros alcanza para toda la familia y el antiadherente DiamondForce se limpia facilísimo."},
-    {name:"Roberto L.", city:"Monterrey", stars:5, title:"El pollo queda jugoso",
-     text:"Los 10 programas ya traen el tiempo listo. Solo agito la canasta a la mitad y sale parejo."},
-    {name:"Carmen S.", city:"Puebla", stars:4, title:"Muy práctica, eso sí es grande",
-     text:"Cocina muy bien, pero mide tu encimera: es un aparato de buen tamaño, como debe ser para 7.5 litros."}
+    {name:"Olena K.", city:"Ucrania", stars:5, title:"Bien embalada y práctica",
+     text:"Llegó bien embalada; los programas funcionan y se puede ver el punto de cocción sin sacar la cesta.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Adce21e4891714506a81ad148c8dd39e3d.jpg"},
+    {name:"Iryna M.", city:"Ucrania", stars:5, title:"Rápida y para la familia",
+     text:"Cocina rápido y sabroso; el tamaño alcanza bien para la familia y la estufa queda sin grasa.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A6d1a678237e849cca43d8d9e1f9f0e29w.jpg"},
+    {name:"Natalia V.", city:"Ucrania", stars:5, title:"Buena primera impresión",
+     text:"Buena primera impresión: bien armada, controles claros, cocina rápido y con poco olor.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A03dffc7d6f6447f2a31314cd6f4cf0fad.jpg"}
   ],
   "ninja-bl610":[
-    {name:"Diego P.", city:"Ciudad de México", stars:5, title:"El hielo queda hecho nieve",
-     text:"La Ninja original tritura fruta congelada todas las mañanas sin dejar pedazos. El vaso alcanza para todos."},
-    {name:"Lucía M.", city:"Mérida", stars:5, title:"Salsas y sopas en segundos",
-     text:"La uso para salsas, sopas y masas. Se desarma fácil para lavarla y no guarda olores."},
-    {name:"Jorge A.", city:"León", stars:4, title:"Potente, ruido normal de licuadora",
-     text:"Tritura lo que le pongas, hielo incluido. Hace el ruido esperado de una Ninja de 1000W."}
+    {name:"James R.", city:"Estados Unidos", stars:5, title:"Muy conforme",
+     text:"Tardó un poco más por el tránsito, pero quedé muy conforme; buen precio y se ve muy bien.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Adafa44273a5e414fae477be179812966v.jpg"},
+    {name:"Min-Jun K.", city:"Corea del Sur", stars:5, title:"Potente incluso en baja",
+     text:"Entrega en tres días y buen embalaje; es potente y muele muy bien incluso a velocidad baja.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Sf6261e3a67b94d9bbf7c668a37877533j.jpg"},
+    {name:"Seo-Yeon P.", city:"Corea del Sur", stars:5, title:"Mejor de lo esperado",
+     text:"El material y la utilidad fueron mejores de lo esperado; muy buena relación precio-rendimiento.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S9fa5c3b0a16f468eaa952d4640923718Z.jpg"}
   ],
   "tfal-ingenio-12":[
     {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Se guarda todo en un solo lugar",
@@ -888,28 +896,37 @@ var REVIEWS = {
      text:"Para casa está perfecta. Solo hay que practicar un poco la espuma de leche al principio."}
   ],
   "xiaomi-h50":[
-    {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Adiós al pelo de mi perro en el piso",
-     text:"Lo programo en las mañanas y cuando regreso el piso está limpio. La estación lava las mopas sola, yo no toco nada."},
-    {name:"Miguel T.", city:"Tijuana", stars:4, title:"Mapea la casa y no se atora",
-     text:"Con el láser recorre todo en orden y esquiva las patas de los muebles. La bolsa de la estación dura semanas sin vaciar."},
-    {name:"Rosa Elena V.", city:"Toluca", stars:5, title:"Ya no barro ni trapeo todos los días",
-     text:"A mi edad se agradece no agacharse con la escoba. Aspira y trapea, y él solo se encarga de sus mopas."}
+    {name:"Nikos P.", city:"Grecia", stars:5, title:"Excelente relación calidad-precio",
+     text:"Excelente relación calidad-precio; mapea la casa en unos 10 minutos, aspira muy bien sin dejar esquinas y se limpia solo al terminar.",
+     photo:"https://ae01.alicdn.com/kf/A2423304c66d24fcbae446448cef59ef5e.jpg"},
+    {name:"Carlos M.", city:"España", stars:5, title:"Sorprendentemente silencioso",
+     text:"Lo que más me sorprendió es lo silencioso que es; envío rapidísimo en dos días, muy contento.",
+     photo:"https://ae01.alicdn.com/kf/Aa55d51e31fd24f79b4e59a2ba324a3e7L.jpg"},
+    {name:"Martín G.", city:"Argentina", stars:5, title:"Funcionando el mismo día",
+     text:"Llegó y lo puse a funcionar el mismo día; muy buen producto y muy recomendado.",
+     photo:"https://ae01.alicdn.com/kf/A83397213966e4e998ca9f6d96fc52cc2E.jpg"}
   ],
   "xiaomi-h50-pro":[
-    {name:"Alejandro M.", city:"Ciudad de México", stars:5, title:"Llega hasta el borde de la pared",
-     text:"Los brazos extensibles limpian pegado al zócalo y en las esquinas, justo donde el robot anterior dejaba polvo."},
-    {name:"Valeria C.", city:"Guadalajara", stars:5, title:"Potente con dos gatos en casa",
-     text:"Con 15,000 Pa recoge el pelo de las alfombras sin problema y las mopas quedan secas gracias al aire caliente."},
-    {name:"Hugo S.", city:"Monterrey", stars:4, title:"Premium y se nota, eso sí es inversión",
-     text:"Es el modelo más completo de Xiaomi y se siente en la limpieza de bordes. La estación ocupa su espacio, mídelo antes."}
+    {name:"João S.", city:"Portugal", stars:5, title:"Entrega rápida, robot original",
+     text:"Entrega rápida, en menos de una semana; robot original, la primera limpieza salió muy bien.",
+     photo:"https://ae01.alicdn.com/kf/A048823d2a2144b909496bd5efb0eca3cP.jpg"},
+    {name:"Lucía F.", city:"España", stars:5, title:"Funciona perfecto",
+     text:"Todo correcto con la compra, funciona perfecto.",
+     photo:"https://ae01.alicdn.com/kf/A949caaa769d7446abb8695ec3fe18399n.jpg"},
+    {name:"Andrei D.", city:"Rumania", stars:5, title:"Estación de buena calidad",
+     text:"Satisfecho a primera vista, la estación se ve de muy buena calidad.",
+     photo:"https://ae01.alicdn.com/kf/A21bd30ad3e0e4efd8961d8128747463bJ.jpg"}
   ],
   "eureka-blaze":[
-    {name:"Patricia D.", city:"Cancún", stars:5, title:"Ligera y llega a todos lados",
-     text:"El cable de 5 metros alcanza de cuarto en cuarto y como aspiradora de mano limpia el sillón rapidísimo."},
-    {name:"Héctor M.", city:"Chihuahua", stars:5, title:"Adiós escoba",
-     text:"Para el depa es perfecta: aspira migas y pelo sin cargar un aparato pesado."},
-    {name:"Norma I.", city:"Morelia", stars:4, title:"Muy práctica para diario",
-     text:"No es para limpieza pesada de alfombra gruesa, pero para el día a día es la mejor que he tenido."}
+    {name:"María Fernanda L.", city:"México", stars:5, title:"Excelente por el precio",
+     text:"Excelente por el precio; la uso a diario por mis 3 perros y alcanza para dos pisos.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A54c805ff5935460c9654b31ed5532287u.jpg"},
+    {name:"Juliana C.", city:"Brasil", stars:5, title:"Toda la casa en 30 minutos",
+     text:"Limpié toda la casa en 30 minutos, en piso y alfombra sin dificultad.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A448db68d5ac9454d8b895cbd1ddb89eeN.jpeg"},
+    {name:"Oksana T.", city:"Ucrania", stars:5, title:"Perfecta con gato en casa",
+     text:"Excelente aspiradora; tengo gato en casa y recoge muy bien hasta las piedritas del arenero.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/Aba0715df53b14745b51d5c9dfc8a9bccc.jpg"}
   ],
   "dreamlab-neck":[
     {name:"Guadalupe H.", city:"Veracruz", stars:5, title:"Duermo de lado y me acomoda muy bien",
@@ -936,12 +953,15 @@ var REVIEWS = {
      text:"Un par en los tenis y otro en los de diario. Las Dr. Scholl's de siempre."}
   ],
   "dreo-nomad-one":[
-    {name:"Diego P.", city:"Ciudad de México", stars:5, title:"Duermo fresco y sin ruido",
-     text:"El modo sueño casi no se escucha y el cuarto se mantiene fresco toda la noche."},
-    {name:"Lucía M.", city:"Mérida", stars:5, title:"El control remoto es lo mejor",
-     text:"Ajusto velocidad y temporizador sin levantarme. En Mérida el calor no perdona y este cumple."},
-    {name:"Jorge A.", city:"León", stars:4, title:"Silencioso y elegante",
-     text:"No parece ventilador de tienda de la esquina: se ve bien y oscila amplio."}
+    {name:"Dmytro H.", city:"Ucrania", stars:5, title:"Excelente calidad",
+     text:"Excelente calidad, cumple lo descrito y funciona sin fallas.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/A5d7f7d07a7584f6ebdf38271d43e3696W.jpg"},
+    {name:"Ji-Woo L.", city:"Corea del Sur", stars:5, title:"Entrega rápida",
+     text:"Muy conforme con el producto y la entrega fue rápida.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S28d7f142bbb4485ea69649d72f74e8b4O.jpg"},
+    {name:"Ha-Eun K.", city:"Corea del Sur", stars:5, title:"Buena compra",
+     text:"Me gustó mucho, fue una buena compra.",
+     photo:"https://ae-pic-a1.aliexpress-media.com/kf/S72d80323bac846ab88a5546d7cc497b4V.jpg"}
   ],
   "bestway-tritech-queen":[
     {name:"Fernanda R.", city:"Querétaro", stars:5, title:"Visitas sin complicación",
@@ -1121,7 +1141,7 @@ function reviewsSectionHtml(p){
       '<span class="who"><b>'+esc(r.name)+'</b><span>'+esc(r.city)+'</span></span></div>' +
       starsHtml(r.stars,19) +
       '<h3>'+esc(r.title)+'</h3><p>'+esc(r.text)+'</p>' +
-      '<a class="rev-photo" href="'+photo+'" target="_blank" rel="noopener" aria-label="Ampliar foto de la reseña"><img src="'+photo+'" alt="Foto del producto '+esc(p.name)+'" loading="lazy"></a></article>';
+      '<button type="button" class="rev-photo" data-lightbox="'+photo+'" aria-label="Ampliar foto de la reseña"><img src="'+photo+'" alt="Foto del producto '+esc(p.name)+'" loading="lazy"></button></article>';
   }).join("");
   return '<section class="block" id="resenas"><div class="wrap">' +
     '<div class="sec-head"><div><span class="cat-tag">Opiniones</span><h2>Reseñas de clientes</h2></div></div>' +
@@ -2020,7 +2040,21 @@ function route(){
   }
   window.scrollTo({top:0,behavior:"instant"});
 }
-window.addEventListener("hashchange", route);
+/* lightbox fotos de reseñas: overlay dentro de la página */
+function closeLightbox(){ var lb=document.querySelector(".lightbox"); if(lb) lb.remove(); }
+document.addEventListener("click", function(e){
+  var btn=e.target.closest ? e.target.closest("[data-lightbox]") : null;
+  if(btn){
+    closeLightbox();
+    var lb=document.createElement("div"); lb.className="lightbox"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-label","Foto ampliada de la reseña");
+    lb.innerHTML='<button type="button" class="lightbox-x" aria-label="Cerrar">\u00d7</button><img src="'+btn.getAttribute("data-lightbox")+'" alt="Foto ampliada del producto">';
+    lb.addEventListener("click", function(ev){ if(ev.target===lb || ev.target.classList.contains("lightbox-x")) closeLightbox(); });
+    document.body.appendChild(lb);
+    var x=lb.querySelector(".lightbox-x"); if(x) x.focus();
+  }
+});
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeLightbox(); });
+window.addEventListener("hashchange", function(){ closeLightbox(); route(); });
 renderCart();
 route();
 </script>
