@@ -1,37 +1,47 @@
 // Catálogo do SERVIDOR — fonte da verdade dos preços (MXN, provisórios).
 // O cliente manda só ids/pack/qty; o total é recalculado aqui.
 // Espelha public/index.html: ao mudar preço, mude nos dois lugares.
+// Regra Thiago (2026-12-30): só produto ORIGINAL, o mais popular/vendido
+// no México, foto e info do fabricante. Nada genérico/paralelo.
 export const SHIPPING_MXN = 0; // envío gratis provisório
 
 export const PRODUCTS = {
-  'air-fryer-7l': { name: 'Freidora de aire 7L', packs: [
-    { label: '1 freidora de aire 7L', price: 1399 },
-    { label: '2 freidoras de aire 7L', price: 2599 } ] },
-  'licuadora-pro': { name: 'Licuadora profesional 2.1L', packs: [
-    { label: '1 licuadora profesional 2.1L', price: 1499 },
-    { label: '2 licuadoras profesionales', price: 2799 } ] },
-  // Xiaomi originais (últimos lançamentos oficiais no México, mi.com/mx
-  // 2026-12-30). Preço = oficial Xiaomi México por enquanto; preço final
-  // depende do fornecedor. Sem pack de 2 robots.
+  // Cocina
+  'oster-air-fryer': { name: 'Oster Freidora de Aire Digital DiamondForce 7.5L', packs: [
+    { label: '1 Oster DiamondForce 7.5L', price: 1399 } ] },
+  'ninja-bl610': { name: 'Ninja Professional BL610 2.1L', packs: [
+    { label: '1 Ninja Professional BL610', price: 1399 } ] },
+  'tfal-ingenio-12': { name: 'T-fal Ingenio Preference 12 piezas', packs: [
+    { label: '1 set T-fal Ingenio Preference 12 pzas', price: 4999 } ] },
+  'hamilton-beach-40715': { name: 'Hamilton Beach Espresso 40715 15 bar', packs: [
+    { label: '1 Hamilton Beach Espresso 40715', price: 1199 } ] },
+  // Limpieza (Xiaomi originais, últimos lançamentos oficiais MX mi.com/mx;
+  // preço = oficial por enquanto, final depende do fornecedor)
   'xiaomi-h50': { name: 'Xiaomi Robot Vacuum H50', packs: [
     { label: '1 Xiaomi Robot Vacuum H50', price: 6999 } ] },
   'xiaomi-h50-pro': { name: 'Xiaomi Robot Vacuum H50 Pro', packs: [
     { label: '1 Xiaomi Robot Vacuum H50 Pro', price: 8999 } ] },
-  'almohada-cervical': { name: 'Almohada cervical ergonómica', packs: [
-    { label: '1 almohada cervical', price: 699 },
-    { label: '2 almohadas cervicales', price: 999 } ] },
-  'masajeador-cuello': { name: 'Masajeador shiatsu cuello y hombros con calor', packs: [
-    { label: '1 masajeador shiatsu con calor', price: 1099 },
-    { label: '2 masajeadores shiatsu', price: 1799 } ] },
-  'plantillas-acolchonadas': { name: 'Plantillas acolchonadas', packs: [
-    { label: '1 par de plantillas', price: 249 },
-    { label: '2 pares de plantillas', price: 349 } ] },
+  'eureka-blaze': { name: 'Eureka Blaze NES210 aspiradora stick 3 en 1', packs: [
+    { label: '1 Eureka Blaze NES210', price: 899 } ] },
+  // Confort
+  'dreamlab-neck': { name: 'Dreamlab Neck+ almohada cervical memory foam con gel', packs: [
+    { label: '1 Dreamlab Neck+ Estándar', price: 499 },
+    { label: '2 Dreamlab Neck+ Estándar', price: 799 } ] },
+  'nekteck-lms801': { name: 'Nekteck masajeador shiatsu cuello y espalda con calor LMS-801', packs: [
+    { label: '1 Nekteck LMS-801 con calor', price: 799 } ] },
+  'drscholls-plantillas': { name: "Dr. Scholl's plantillas Energizing Comfort Massaging Gel", packs: [
+    { label: "1 par Dr. Scholl's Energizing Comfort", price: 199 },
+    { label: "2 pares Dr. Scholl's Energizing Comfort", price: 349 } ] },
+  'dreo-nomad-one': { name: 'Dreo Nomad One ventilador de torre 92 cm', packs: [
+    { label: '1 Dreo Nomad One DR-HTF007', price: 1299 } ] },
+  'bestway-tritech-queen': { name: 'Bestway Tritech colchón inflable queen 51 cm', packs: [
+    { label: '1 Bestway Tritech Queen 51 cm', price: 1099 } ] },
 };
 
 export const BUMPS = {
-  'masajeador-bump': { title: 'Masajeador shiatsu con calor', price: 899 },
-  'almohada-bump': { title: 'Almohada cervical ergonómica', price: 549 },
-  'plantillas-extra': { title: 'Par extra de plantillas acolchonadas', price: 149 },
+  'nekteck-bump': { title: 'Nekteck shiatsu con calor LMS-801', price: 699 },
+  'dreamlab-bump': { title: 'Dreamlab Neck+ almohada cervical', price: 449 },
+  'plantillas-extra': { title: "Par extra Dr. Scholl's Energizing Comfort", price: 149 },
   'kit-accesorios': { title: 'Kit de accesorios + molde de silicona', price: 249 },
   'kit-reposicion': { title: 'Kit de reposición: filtros y cepillos', price: 349 },
   'vaso-extra': { title: 'Vaso individual extra con tapa', price: 299 },

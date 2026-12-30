@@ -4,12 +4,12 @@ import { calcularPedido } from '../src/catalog.js';
 import { configDesdeEnv } from '../src/server.js';
 
 test('total recalculado no servidor (pack 2 almohada + bump)', () => {
-  const c = calcularPedido({ items: [{ id: 'almohada-cervical', pack: 1, qty: 1 }], bumps: ['masajeador-bump'], total: 1 });
-  assert.equal(c.total, 999 + 899);
+  const c = calcularPedido({ items: [{ id: 'dreamlab-neck', pack: 1, qty: 1 }], bumps: ['nekteck-bump'], total: 1 });
+  assert.equal(c.total, 799 + 699);
 });
 test('produto/bump desconhecido e >2 bumps rejeitados', () => {
   assert.throws(() => calcularPedido({ items: [{ id: 'x' }] }));
-  assert.throws(() => calcularPedido({ items: [{ id: 'plantillas-acolchonadas' }], bumps: ['a', 'b', 'c'] }));
+  assert.throws(() => calcularPedido({ items: [{ id: 'drscholls-plantillas' }], bumps: ['a', 'b', 'c'] }));
 });
 test('sandbox é o padrão; produção exige chaves e URL pública', () => {
   assert.equal(configDesdeEnv({}).xpagMode, 'sandbox');
