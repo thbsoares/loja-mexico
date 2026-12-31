@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { calcularPedido } from './catalog.js';
+import { buildFeed } from './feed.js';
 import { crearAdaptadorXPag, firmaValida, SANDBOX_KEYS } from './xpag.js';
 import { Store } from './store.js';
 
@@ -122,6 +123,10 @@ export function crearApp(config) {
 
       if (req.method === 'GET' && p === '/health') {
         return json(res, 200, { ok: true, service: 'casa-suave', xpagMode: config.xpagMode });
+      }
+      if (req.method === 'GET' && p === '/feed.xml') {
+        res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=3600' });
+        return res.end(buildFeed(config.publicBaseUrl || 'https://casasuave.com.mx'));
       }
       if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
