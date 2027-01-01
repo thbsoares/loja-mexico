@@ -10,34 +10,34 @@ export const SPEI_DISCOUNT_RATE = 0.10;
 export const PRODUCTS = {
   // Cocina
   'oster-air-fryer': { name: 'Oster Freidora de Aire Digital DiamondForce 7.5L', packs: [
-    { label: '1 Oster DiamondForce 7.5L', price: 1399 } ] },
+    { label: '1 Oster DiamondForce 7.5L', price: 1799 } ] },
   'ninja-bl610': { name: 'Ninja Professional BL610 2.1L', packs: [
-    { label: '1 Ninja Professional BL610', price: 1399 } ] },
+    { label: '1 Ninja Professional BL610', price: 1499 } ] },
   'tfal-ingenio-12': { name: 'T-fal Ingenio Preference 12 piezas', packs: [
-    { label: '1 set T-fal Ingenio Preference 12 pzas', price: 4999 } ] },
+    { label: '1 set T-fal Ingenio Preference 12 pzas', price: 5999 } ] },
   'hamilton-beach-40715': { name: 'Hamilton Beach Espresso 40715 15 bar', packs: [
-    { label: '1 Hamilton Beach Espresso 40715', price: 1199 } ] },
+    { label: '1 Hamilton Beach Espresso 40715', price: 1249 } ] },
   // Limpieza (Xiaomi originais, últimos lançamentos oficiais MX mi.com/mx;
   // preço = oficial por enquanto, final depende do fornecedor)
   'xiaomi-h50': { name: 'Xiaomi Robot Vacuum H50', packs: [
-    { label: '1 Xiaomi Robot Vacuum H50', price: 6999 } ] },
+    { label: '1 Xiaomi Robot Vacuum H50', price: 6749 } ] },
   'xiaomi-h50-pro': { name: 'Xiaomi Robot Vacuum H50 Pro', packs: [
-    { label: '1 Xiaomi Robot Vacuum H50 Pro', price: 8999 } ] },
+    { label: '1 Xiaomi Robot Vacuum H50 Pro', price: 8899 } ] },
   'eureka-blaze': { name: 'Eureka Blaze NES210 aspiradora stick 3 en 1', packs: [
-    { label: '1 Eureka Blaze NES210', price: 899 } ] },
+    { label: '1 Eureka Blaze NES210', price: 749 } ] },
   // Confort
   'dreamlab-neck': { name: 'Dreamlab Neck+ almohada cervical memory foam con gel', packs: [
-    { label: '1 Dreamlab Neck+ Estándar', price: 499 },
-    { label: '2 Dreamlab Neck+ Estándar', price: 799 } ] },
+    { label: '1 Dreamlab Neck+ Estándar', price: 549 },
+    { label: '2 Dreamlab Neck+ Estándar', price: 849 } ] },
   'nekteck-lms801': { name: 'Nekteck masajeador shiatsu cuello y espalda con calor LMS-801', packs: [
-    { label: '1 Nekteck LMS-801 con calor', price: 799 } ] },
+    { label: '1 Nekteck LMS-801 con calor', price: 999 } ] },
   'drscholls-plantillas': { name: "Dr. Scholl's plantillas Energizing Comfort Massaging Gel", packs: [
-    { label: "1 par Dr. Scholl's Energizing Comfort", price: 199 },
-    { label: "2 pares Dr. Scholl's Energizing Comfort", price: 349 } ] },
+    { label: "1 par Dr. Scholl's Energizing Comfort", price: 219 },
+    { label: "2 pares Dr. Scholl's Energizing Comfort", price: 399 } ] },
   'dreo-nomad-one': { name: 'Dreo Nomad One ventilador de torre 92 cm', packs: [
-    { label: '1 Dreo Nomad One DR-HTF007', price: 1299 } ] },
+    { label: '1 Dreo Nomad One DR-HTF007', price: 1549 } ] },
   'bestway-tritech-queen': { name: 'Bestway Tritech colchón inflable queen 51 cm', packs: [
-    { label: '1 Bestway Tritech Queen 51 cm', price: 1099 } ] },
+    { label: '1 Bestway Tritech Queen 51 cm', price: 1399 } ] },
 };
 
 export const BUMPS = {

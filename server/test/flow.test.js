@@ -5,7 +5,7 @@ import { configDesdeEnv } from '../src/server.js';
 
 test('total recalculado no servidor (pack 2 almohada + bump)', () => {
   const c = calcularPedido({ items: [{ id: 'dreamlab-neck', pack: 1, qty: 1 }], bumps: ['nekteck-bump'], total: 1 });
-  assert.equal(c.total, 799 + 699);
+  assert.equal(c.total, 849 + 699);
 });
 test('produto/bump desconhecido e >2 bumps rejeitados', () => {
   assert.throws(() => calcularPedido({ items: [{ id: 'x' }] }));
@@ -17,14 +17,14 @@ test('sandbox é o padrão; produção exige chaves e URL pública', () => {
 });
 test('SPEI -10% sobre subtotal; OXXO preço de lista', () => {
   const spei = calcularPedido({ items: [{ id: 'oster-air-fryer', pack: 0, qty: 1 }], method: 'SPEI' });
-  assert.equal(spei.subtotal, 1399);
-  assert.equal(spei.discount, 139.9);
-  assert.equal(spei.total, 1259.1);
+  assert.equal(spei.subtotal, 1799);
+  assert.equal(spei.discount, 179.9);
+  assert.equal(spei.total, 1619.1);
   const oxxo = calcularPedido({ items: [{ id: 'oster-air-fryer', pack: 0, qty: 1 }], method: 'OXXO' });
   assert.equal(oxxo.discount, 0);
-  assert.equal(oxxo.total, 1399);
+  assert.equal(oxxo.total, 1799);
   const comBump = calcularPedido({ items: [{ id: 'dreamlab-neck', pack: 1 }], bumps: ['nekteck-bump'], method: 'spei' });
-  assert.equal(comBump.subtotal, 1498);
-  assert.equal(comBump.discount, 149.8);
-  assert.equal(comBump.total, 1348.2);
+  assert.equal(comBump.subtotal, 1548);
+  assert.equal(comBump.discount, 154.8);
+  assert.equal(comBump.total, 1393.2);
 });
