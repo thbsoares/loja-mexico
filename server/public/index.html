@@ -1625,7 +1625,7 @@ function availableBumps(){
 }
 function selectedPayMethod(){
   var r = $('input[name="pay"]:checked');
-  return r ? r.value : "oxxo";
+  return r ? r.value : "spei";
 }
 function orderTotals(method){
   var t = cartTotals();
@@ -1634,7 +1634,7 @@ function orderTotals(method){
     t.subtotal += b.price;
     t.was += (b.was || b.price);
   });
-  t.method = method || "oxxo";
+  t.method = method || "spei";
   t.discount = t.method === "spei" ? round2(t.subtotal * SPEI_DISCOUNT_RATE) : 0;
   t.total = round2(t.subtotal - t.discount + t.shipping);
   return t;
@@ -1890,7 +1890,6 @@ function renderCheckout(){
         '<span class="pm-steps" data-steps="oxxo" hidden>'+payStepsHtml("oxxo")+'</span></label>' +
     '</div>' +
     bumpPanelHtml() +
-    '<div class="note-box" lang="pt-BR"><b>Modo de teste sandbox XPag:</b> o botão abaixo cria o pedido no servidor Casa Suave, que recalcula o total e gera a CLABE SPEI / referência OXXO na XPag (sandbox enquanto XPAG_MODE=sandbox), já com os extras somados na cobrança única. <b>Nenhum pagamento real — não pague o código gerado.</b> Na próxima tela dá para simular o pagamento aprovado.</div>' +
     '<button type="submit" id="payBtn" class="btn btn-cta btn-block" style="margin-top:22px;font-size:20px;padding:19px">Generar mi referencia de pago · '+money(t.total)+'</button>' +
     '<div class="secure-note">'+ICON.lock+'<span>Tus datos se usan solo para entregar tu pedido y avisarte de tu pago. Nunca te pediremos datos de tarjeta.</span></div>' +
     '</div>' +
